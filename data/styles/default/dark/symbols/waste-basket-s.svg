@@ -1,8 +1,8 @@
-<svg version="1.1" viewBox="0 0 16 16" width="12" height="12" xmlns="http://www.w3.org/2000/svg">
+<svg version="1.1" viewBox="0 0 16 16" width="12" height="12" xmlns="http://www.w3.org/2000/svg"><rect id="pm-tile" x="0" y="0" width="16" height="16" rx="3.52" fill="#5B6B8C" stroke="#1B2238" stroke-opacity=".85" stroke-width="0.64"/><g transform="translate(8 8) scale(0.66) translate(-8 -8)">
  <title>waste-basket-s</title>
  <g id="Page-2:-Night">
-  <g id="waste-basket-s" fill="#777777">
+  <g id="waste-basket-s" fill="#fff">
    <path d="m5.1429 11.619c0 0.52381 0.42857 0.95238 0.95238 0.95238h3.8095c0.52381 0 0.95238-0.42857 0.95238-0.95238v-5.7143h-5.7143v5.7143zm6.1905-7.1429h-1.6667l-0.47619-0.47619h-2.381l-0.47619 0.47619h-1.6667v0.95238h6.6667v-0.95238z"/>
   </g>
  </g>
-</svg>
+</g></svg>

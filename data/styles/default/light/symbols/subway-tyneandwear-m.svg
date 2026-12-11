@@ -1,7 +1,7 @@
-<svg viewBox="0 0 24 24" width="18" height="18" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 24 24" width="18" height="18" xmlns="http://www.w3.org/2000/svg"><rect id="pm-tile" x="0" y="0" width="24" height="24" rx="5.28" fill="#4C8DFF" stroke="#1B2238" stroke-opacity=".85" stroke-width="0.96"/><g transform="translate(12 12) scale(0.66) translate(-12 -12)">
  <g>
-  <polygon points="24 0 0 0 0 24 24 24" fill="#FFF" opacity=".6"/>
-  <rect x="1" y="1" width="22" height="22" fill="#FFC400"/>
-  <path d="m5 3h3.3l3.7 11.3 3.7-11.3h0.3 3 2v2h-2v14h2v2h-2-3v-10.059l-3.8 10.059h-0.4l-3.8-10.059v10.059h-3-2v-2h2v-14h-2v-2h2z" fill="#212121"/>
+  <polygon points="24 0 0 0 0 24 24 24" fill="#fff" opacity=".6"/>
+  <rect x="1" y="1" width="22" height="22" fill="#fff"/>
+  <path d="m5 3h3.3l3.7 11.3 3.7-11.3h0.3 3 2v2h-2v14h2v2h-2-3v-10.059l-3.8 10.059h-0.4l-3.8-10.059v10.059h-3-2v-2h2v-14h-2v-2h2z" fill="#fff"/>
  </g>
-</svg>
+</g></svg>

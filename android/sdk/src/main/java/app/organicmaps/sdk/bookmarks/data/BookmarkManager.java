@@ -674,9 +674,9 @@ public enum BookmarkManager {
   }
 
   public void setBookmarkParams(@IntRange(from = 0) long bookmarkId, @NonNull String name,
-                                @PredefinedColors.Color int color, @NonNull String descr)
+                                @PredefinedColors.Color int color, int iconType, @NonNull String descr)
   {
-    nativeSetBookmarkParams(bookmarkId, name, color, descr);
+    nativeSetBookmarkParams(bookmarkId, name, color, iconType, descr);
   }
 
   public void setTrackParams(@IntRange(from = 0) long trackId, @NonNull String name, int color, @NonNull String descr)
@@ -740,7 +740,7 @@ public enum BookmarkManager {
     if (!name.equals(bookmarkInfo.getName()) || !icon.equals(bookmarkInfo.getIcon())
         || !description.equals(getBookmarkDescription(bookmarkInfo.getBookmarkId())))
     {
-      setBookmarkParams(bookmarkInfo.getBookmarkId(), name, icon.getColor(), description);
+      setBookmarkParams(bookmarkInfo.getBookmarkId(), name, icon.getColor(), icon.getType(), description);
     }
   }
 
@@ -753,8 +753,7 @@ public enum BookmarkManager {
     if (!name.equals(bookmark.getName()) || !icon.equals(bookmark.getIcon())
         || !description.equals(getBookmarkDescription(bookmark.getBookmarkId())))
     {
-      setBookmarkParams(bookmark.getBookmarkId(), name, icon != null ? icon.getColor() : getLastEditedColor(),
-                        description);
+      setBookmarkParams(bookmark.getBookmarkId(), name, icon.getColor(), icon.getType(), description);
     }
   }
 
@@ -927,7 +926,8 @@ public enum BookmarkManager {
   private static native String nativeEncode2Ge0Url(@IntRange(from = 0) long bookmarkId, boolean addName);
 
   private static native void nativeSetBookmarkParams(@IntRange(from = 0) long bookmarkId, @NonNull String name,
-                                                     @PredefinedColors.Color int color, @NonNull String descr);
+                                                     @PredefinedColors.Color int color, int iconType,
+                                                     @NonNull String descr);
 
   private static native void nativeChangeTrackColor(@IntRange(from = 0) long trackId,
                                                     @PredefinedColors.Color int color);

@@ -23,10 +23,18 @@
       android:id="@+id/placepage_container"
       android:layout_width="match_parent"
       android:layout_height="wrap_content">
+      <!-- Private Maps: pink accent edge across the top of the card -->
+      <View
+        android:id="@+id/placepage_accent_edge"
+        android:layout_width="match_parent"
+        android:layout_height="3dp"
+        android:layout_alignParentTop="true"
+        android:background="@color/base_accent" />
       <androidx.fragment.app.FragmentContainerView
         android:id="@+id/placepage_fragment"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content" />
+        android:layout_height="wrap_content"
+        android:layout_below="@id/placepage_accent_edge" />
     </RelativeLayout>
   </androidx.core.widget.NestedScrollView>
   <androidx.fragment.app.FragmentContainerView

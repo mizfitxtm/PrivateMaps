@@ -62,6 +62,13 @@ public class Icon implements Parcelable
   }
 
   @DrawableRes
+  /// Drawable for each bookmark icon type, indexed by type.
+  @NonNull
+  public static int[] getTypeIcons()
+  {
+    return sTypeIcons;
+  }
+
   public int getResId()
   {
     // loadDefaultIcons should be called

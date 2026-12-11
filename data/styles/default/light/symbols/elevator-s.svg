@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg width="11" height="12" version="1.1" viewBox="0 0 11 12" xmlns="http://www.w3.org/2000/svg">
- <path d="m3 1c-0.554 0-1 0.446-1 1v8c0 0.554 0.446 1 1 1h5c0.554 0 1-0.446 1-1v-8c0-0.554-0.446-1-1-1zm2.5 1 1.5 3h-3zm-1.5 5h3l-1.5 3z" fill="#747E86"/>
-</svg>
+<svg width="11" height="12" version="1.1" viewBox="0 0 11 12" xmlns="http://www.w3.org/2000/svg"><rect id="pm-tile" x="0" y="0" width="11" height="12" rx="2.42" fill="#5B6B8C" stroke="#1B2238" stroke-opacity=".85" stroke-width="0.44"/><g transform="translate(5.5 6) scale(0.66) translate(-5.5 -6)">
+ <path d="m3 1c-0.554 0-1 0.446-1 1v8c0 0.554 0.446 1 1 1h5c0.554 0 1-0.446 1-1v-8c0-0.554-0.446-1-1-1zm2.5 1 1.5 3h-3zm-1.5 5h3l-1.5 3z" fill="#fff"/>
+</g></svg>

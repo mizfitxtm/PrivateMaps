@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg width="18" height="18" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg">
+<svg width="18" height="18" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg"><rect id="pm-tile" x="0" y="0" width="18" height="18" rx="3.96" fill="#5B6B8C" stroke="#1B2238" stroke-opacity=".85" stroke-width="0.72"/><g transform="translate(9 9) scale(0.66) translate(-9 -9)">
     <g>
         <g id="train-m">
             <path id="Rectangle" d="M18,1.875L18,16.125C18,17.16 17.16,18 16.125,18L1.875,18C0.84,18 0,17.16 0,16.125L0,1.875C0,0.84 0.84,0 1.875,0L16.125,0C17.16,0 18,0.84 18,1.875Z" style="fill:white;fill-opacity:0.6;"/>
@@ -12,4 +12,4 @@
             </g>
         </g>
     </g>
-</svg>
+</g></svg>

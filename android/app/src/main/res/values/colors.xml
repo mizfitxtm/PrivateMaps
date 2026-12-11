@@ -8,8 +8,8 @@
   <color name="text_light_subtitle">@color/white_secondary</color>
   <color name="text_light_hint">@color/white_lightest</color>
 
-  <color name="base_accent">#FF37653F</color>
-  <color name="base_accent_pressed">#FF588157</color>
+  <color name="base_accent">#FFC2185B</color>
+  <color name="base_accent_pressed">#FFE91E63</color>
   <color name="base_accent_transparent">#1EF9B42D</color>
 
   <color name="dark_red">#F51E30</color>
@@ -61,10 +61,10 @@
 
   <!-- Backgrounds -->
   <color name="bg_window">#FFEEEEEE</color>
-  <color name="bg_primary">#588157</color> <!-- deep olive green - primary -->
+  <color name="bg_primary">#2A1650</color> <!-- deep olive green - primary -->
   <color name="bg_cards">@android:color/white</color>
   <color name="bg_panel">@color/bg_window</color>
-  <color name="bg_primary_dark">#37653F</color> <!-- secondary dark -->
+  <color name="bg_primary_dark">#140A24</color> <!-- secondary dark -->
   <color name="bg_app">@android:color/white</color>
 
   <color name="bg_dialog_translucent">#BB000000</color>
@@ -72,12 +72,12 @@
 
   <color name="bg_menu">#CCFFFFFF</color>
 
-  <color name="bg_statusbar">#004120</color>
+  <color name="bg_statusbar">#140A24</color>
   <color name="bg_statusbar_translucent">#66000000</color>
 
   <!-- App icons background and foreground colors -->
-  <color name="bg_app_icon_release">#588157</color>
-  <color name="bg_app_icon_test">#588157</color>
+  <color name="bg_app_icon_release">#140A24</color>
+  <color name="bg_app_icon_test">#140A24</color>
   <color name="bg_app_icon_debug">#f8b42e</color>
 
   <color name="fg_app_icon_white">#fefdf6</color>
@@ -132,7 +132,7 @@
   
   <!-- Downloader icons -->
   <color name="bg_dl_done">#ebebeb</color>
-  <color name="bg_dl_download">#FF37653F</color>
+  <color name="bg_dl_download">#FFC2185B</color>
   <color name="bg_dl_update">#ffc30a</color>
 
   <color name="fg_dl_done">#6c6c6c</color>

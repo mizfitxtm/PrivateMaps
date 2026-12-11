@@ -33,7 +33,7 @@
     <string name="no">Non</string>
     <string name="network">Rede: %s</string>
     <string name="export_file_gpx">Esportar GPX</string>
-    <string name="about_menu_title">Tocante a CoMaps</string>
+    <string name="about_menu_title">Tocante a Private Maps</string>
     <string name="search_show_on_map">Ver nel mapa</string>
     <string name="downloader_delete_map">Desaniciar mapa</string>
     <string name="edit">Editar</string>
@@ -66,7 +66,7 @@
     <string name="editor_edit_place_name_hint">Nome del llugar</string>
     <string name="current_location_unknown_error_title">Desconózse l’allugamientu actual.</string>
     <string name="elevation_profile_ascent">Ascensu</string>
-    <string name="traffic_update_app">Anueva CoMaps</string>
+    <string name="traffic_update_app">Anueva Private Maps</string>
     <string name="placepage_add_stop">Amestar parada</string>
     <string name="placepage_remove_stop">Desaniciar parada</string>
     <string name="prefs_group_privacy">Privacidá</string>
@@ -153,7 +153,7 @@
     <string name="choose_street">Escueyi una cai</string>
     <string name="select_option">Esbilla una opción</string>
     <string name="choose_color">Escueyi un color</string>
-    <string name="telegram_url">https://t.me/CoMapsApp/</string>
+    <string name="telegram_url">https://t.me/Private MapsApp/</string>
     <string name="translated_om_site_url">https://comaps.app/</string>
     <string name="osm_wiki_about_url">https://wiki.openstreetmap.org/wiki/About_OpenStreetMap</string>
     <string name="tts_info_link">https://www.comaps.app/support/tts-configuration-guide-for-android/</string>

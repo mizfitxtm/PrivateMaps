@@ -10,6 +10,9 @@ import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.BaseAdapter;
+import android.widget.GridView;
+import android.widget.ImageView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.view.ViewCompat;
@@ -33,6 +36,7 @@ import app.organicmaps.util.UiUtils;
 import app.organicmaps.util.Utils;
 import app.organicmaps.util.WindowInsetUtils.PaddingInsetsListener;
 import com.google.android.material.appbar.MaterialToolbar;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.imageview.ShapeableImageView;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
@@ -290,7 +294,9 @@ public class EditBookmarkFragment extends DialogFragment implements View.OnClick
   public void onClick(View v)
   {
     final int id = v.getId();
-    if (id == R.id.iv__bookmark_color)
+    if (id == R.id.iv__bookmark_color && mType == TYPE_BOOKMARK && mIcon != null)
+      chooseMarkerProperty();
+    else if (id == R.id.iv__bookmark_color)
       selectBookmarkColor();
     else if (id == R.id.tv__bookmark_set)
       selectBookmarkSet();
@@ -313,6 +319,68 @@ public class EditBookmarkFragment extends DialogFragment implements View.OnClick
         (ChooseBookmarkCategoryFragment) factory.instantiate(getContext().getClassLoader(), className);
     frag.setArguments(args);
     frag.show(manager, null);
+  }
+
+  // Saved places can change both icon and colour from the same marker.
+  private void chooseMarkerProperty()
+  {
+    final CharSequence[] items = {getString(R.string.bookmark_icon), getString(R.string.bookmark_color)};
+    new MaterialAlertDialogBuilder(requireContext())
+        .setItems(items, (d, which) -> {
+          if (which == 0)
+            selectBookmarkIcon();
+          else
+            selectBookmarkColor();
+        })
+        .show();
+  }
+
+  private void selectBookmarkIcon()
+  {
+    final int[] icons = Icon.getTypeIcons();
+    final Context ctx = requireContext();
+    final GridView grid = new GridView(ctx);
+    grid.setNumColumns(GridView.AUTO_FIT);
+    grid.setColumnWidth(getResources().getDimensionPixelSize(R.dimen.track_circle_size) * 2);
+    grid.setStretchMode(GridView.STRETCH_COLUMN_WIDTH);
+    final int pad = getResources().getDimensionPixelSize(R.dimen.margin_half);
+    grid.setPadding(pad, pad, pad, pad);
+    grid.setAdapter(new BaseAdapter() {
+      @Override
+      public int getCount()
+      {
+        return icons.length;
+      }
+
+      @Override
+      public Object getItem(int position)
+      {
+        return icons[position];
+      }
+
+      @Override
+      public long getItemId(int position)
+      {
+        return position;
+      }
+
+      @Override
+      public View getView(int position, View convertView, ViewGroup parent)
+      {
+        final ImageView view = convertView instanceof ImageView ? (ImageView) convertView : new ImageView(ctx);
+        view.setPadding(pad, pad, pad, pad);
+        view.setImageDrawable(Graphics.drawCircleAndImage(mIcon.argb(), R.dimen.track_circle_size, icons[position],
+                                                          R.dimen.bookmark_icon_size, ctx));
+        return view;
+      }
+    });
+    final androidx.appcompat.app.AlertDialog dialog =
+        new MaterialAlertDialogBuilder(ctx).setTitle(R.string.bookmark_icon).setView(grid).show();
+    grid.setOnItemClickListener((parent, v, position, id) -> {
+      mIcon = new Icon(mIcon.getColor(), position);
+      refreshColorMarker();
+      dialog.dismiss();
+    });
   }
 
   private void selectBookmarkColor()

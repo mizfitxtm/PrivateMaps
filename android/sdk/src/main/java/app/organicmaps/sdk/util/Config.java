@@ -287,7 +287,7 @@ public final class Config
     @NonNull
     public static String getCurrent()
     {
-      final String res = getString(KEY_UI_THEME, DEFAULT);
+      final String res = getString(KEY_UI_THEME, NIGHT); // dark panels over the light map by default
       if (isValid(res))
         return res;
 
@@ -305,7 +305,7 @@ public final class Config
     @NonNull
     public static String getUiThemeSettings()
     {
-      final String res = getString(KEY_UI_THEME_SETTINGS, DEFAULT);
+      final String res = getString(KEY_UI_THEME_SETTINGS, NIGHT);
       if (isValid(res) || isAuto(res) || isNavAuto(res))
         return res;
 

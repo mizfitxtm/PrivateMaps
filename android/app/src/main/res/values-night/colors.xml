@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <color name="base_accent">#FF7CBC7B</color>
-  <color name="base_accent_pressed">#FF588157</color>
+  <color name="base_accent">#FFFF2E88</color>
+  <color name="base_accent_pressed">#FFB44CFF</color>
 
   <color name="icon_tint">#FFF</color>
 
@@ -10,16 +10,16 @@
   <color name="divider">#1EFFFFFF</color>
 
   <!-- Backgrounds -->
-  <color name="bg_window">#FF32363A</color>
-  <color name="bg_primary">#37653F</color>
-  <color name="bg_cards">#FF3C4044</color>
+  <color name="bg_window">#FF141A2E</color>
+  <color name="bg_primary">#1B2238</color>
+  <color name="bg_cards">#FF1B2238</color>
   <color name="bg_panel">@color/bg_window</color>
-  <color name="bg_primary_dark">#FF588157</color>
-  <color name="bg_app">#10140F</color>
+  <color name="bg_primary_dark">#FF141A2E</color>
+  <color name="bg_app">#141A2E</color>
 
-  <color name="bg_menu">#CC2D3237</color>
+  <color name="bg_menu">#E61B2238</color>
 
-  <color name="bg_statusbar">#004120</color>
+  <color name="bg_statusbar">#141A2E</color>
 
   <!-- Buttons -->
   <color name="button_pressed">#40CCCCCC</color>
@@ -41,7 +41,7 @@
 
   <!-- Downloader icons -->
   <color name="bg_dl_done">#54575b</color>
-  <color name="bg_dl_download">#ffe68c</color>
+  <color name="bg_dl_download">#FF2EE6E6</color>
 
   <color name="fg_dl_done">#cccdce</color>
   <color name="fg_dl_folder">#756940</color>

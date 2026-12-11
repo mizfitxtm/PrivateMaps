@@ -231,6 +231,15 @@ enum class BookmarkIcon : uint16_t
   BicycleParkingCovered,
   BicycleRental,
   FastFood,
+  // Private Maps icons.
+  Fishing,
+  Hunting,
+  Golf,
+  Gym,
+  Camera,
+  Treasure,
+  Garage,
+  Safehouse,
 
   Count
 };
@@ -278,6 +287,14 @@ inline std::string ToString(BookmarkIcon icon)
   case BicycleParkingCovered: return "BicycleParkingCovered";
   case BicycleRental: return "BicycleRental";
   case FastFood: return "FastFood";
+  case Fishing: return "Fishing";
+  case Hunting: return "Hunting";
+  case Golf: return "Golf";
+  case Gym: return "Gym";
+  case Camera: return "Camera";
+  case Treasure: return "Treasure";
+  case Garage: return "Garage";
+  case Safehouse: return "Safehouse";
   case Count: return {};
   }
   UNREACHABLE();

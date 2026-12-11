@@ -48,8 +48,8 @@ kotlin {
     }
 }
 
-val appName = "CoMaps"
-val appId = "app.comaps"
+val appName = "Private Maps"
+val appId = "app.privatemaps"
 // These are properly set in the 'secure.properties.*' files but must be declared here for build sync to succeed.
 project.ext["secretTestStoreFile"] = "comaps-test.keystore"
 project.ext["secretTestStorePassword"] = ""
@@ -110,6 +110,7 @@ android {
         targetSdk = providers.gradleProperty("propTargetSdkVersion").get().toInt()
         base.archivesName = "${appName.replace(" ", "")}-${defaultConfig.versionCode!!}"
         ndk.debugSymbolLevel = "full"
+        resValue("string", "launcher_label", "Maps") // short name under the home-screen icon
         buildConfigField("String", "REVIEW_URL", "\"\"")
         buildConfigField("String", "SUPPORT_MAIL", "\"android@comaps.app\"") // Customized in flavors.
         // Non-release variants append this git identifier to the About page version.
@@ -193,7 +194,7 @@ android {
         getByName("debug") {
             storeFile = project.projectDir.resolve(File(comapsDebugKeystorePath))
             storePassword = "12345678"
-            keyAlias = "$appName Debug"
+            keyAlias = "CoMaps Debug" // alias inside the bundled debug keystore
             keyPassword = "12345678"
         }
         create("test") {

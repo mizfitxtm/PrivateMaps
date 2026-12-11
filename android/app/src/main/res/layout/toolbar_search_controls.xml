@@ -31,6 +31,7 @@
     android:textAlignment="viewStart"
     android:inputType="text"
     android:padding="@dimen/margin_half_plus"
+    android:fontFamily="@font/roboto_condensed_medium"
     android:textCursorDrawable="@drawable/cursor_drawable" />
 
   <com.google.android.material.progressindicator.CircularProgressIndicator

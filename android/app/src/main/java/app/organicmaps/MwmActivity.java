@@ -726,6 +726,18 @@ public class MwmActivity extends BaseMwmFragmentActivity
     mMapButtonsViewModel.setButtonsHidden(isUiHidden);
   }
 
+  // Category bar tile: show every place of that category on the map, like a map legend filter.
+  public void onCategoryRailClick(@NonNull View v)
+  {
+    final String query = v.getTag() + " ";
+    closeFloatingToolbarsAndPanels(true);
+    SearchEngine.INSTANCE.searchInteractive(this, query, true /* isCategory */, System.nanoTime(),
+                                            false /* isMapAndTable */);
+    SearchEngine.INSTANCE.setQuery(query);
+    mSearchController.setQuery(query); // shows the category name in the map's search bar
+    showSearchToolbar();
+  }
+
   private void showSearchToolbar()
   {
     mSearchController.show();

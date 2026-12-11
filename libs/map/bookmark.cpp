@@ -50,6 +50,14 @@ std::string GetBookmarkIconType(kml::BookmarkIcon const & icon)
   case kml::BookmarkIcon::BicycleParkingCovered: return "bicycle_parking_covered";
   case kml::BookmarkIcon::BicycleRental: return "bicycle_rental";
   case kml::BookmarkIcon::FastFood: return "fast_food";
+  case kml::BookmarkIcon::Fishing: return "fishing";
+  case kml::BookmarkIcon::Hunting: return "hunting";
+  case kml::BookmarkIcon::Golf: return "golf";
+  case kml::BookmarkIcon::Gym: return "gym";
+  case kml::BookmarkIcon::Camera: return "camera";
+  case kml::BookmarkIcon::Treasure: return "treasure";
+  case kml::BookmarkIcon::Garage: return "garage";
+  case kml::BookmarkIcon::Safehouse: return "safehouse";
   case kml::BookmarkIcon::Count: ASSERT(false, ("Invalid bookmark icon type")); return {};
   }
   UNREACHABLE();

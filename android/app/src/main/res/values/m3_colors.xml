@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="md_theme_primary">#39693B</color>
+    <color name="md_theme_primary">#C2185B</color>
     <color name="md_theme_onPrimary">#FFFFFF</color>
-    <color name="md_theme_primaryContainer">#BAF0B6</color>
+    <color name="md_theme_primaryContainer">#FFD8E7</color>
     <color name="md_theme_onPrimaryContainer">#215025</color>
-    <color name="md_theme_secondary">#35693F</color>
+    <color name="md_theme_secondary">#00838F</color>
     <color name="md_theme_onSecondary">#FFFFFF</color>
     <color name="md_theme_secondaryContainer">#B6F1BB</color>
     <color name="md_theme_onSecondaryContainer">#1B5129</color>
-    <color name="md_theme_tertiary">#39656B</color>
+    <color name="md_theme_tertiary">#E65100</color>
     <color name="md_theme_onTertiary">#FFFFFF</color>
     <color name="md_theme_tertiaryContainer">#BCEBF1</color>
     <color name="md_theme_onTertiaryContainer">#1F4D53</color>
@@ -16,9 +16,9 @@
     <color name="md_theme_onError">#FFFFFF</color>
     <color name="md_theme_errorContainer">#FFDAD6</color>
     <color name="md_theme_onErrorContainer">#93000A</color>
-    <color name="md_theme_background">#F7FBF2</color>
+    <color name="md_theme_background">#FFF7FB</color>
     <color name="md_theme_onBackground">#181D17</color>
-    <color name="md_theme_surface">#F5FBF7</color>
+    <color name="md_theme_surface">#FFF7FB</color>
     <color name="md_theme_onSurface">#171D1B</color>
     <color name="md_theme_surfaceVariant">#DEE5D9</color>
     <color name="md_theme_onSurfaceVariant">#424940</color>
@@ -44,7 +44,7 @@
     <color name="md_theme_surfaceBright">#F5FBF7</color>
     <color name="md_theme_surfaceContainerLowest">#FFFFFF</color>
     <color name="md_theme_surfaceContainerLow">#EFF5F1</color>
-    <color name="md_theme_surfaceContainer">#E9EFEB</color>
+    <color name="md_theme_surfaceContainer">#F6EAF3</color>
     <color name="md_theme_surfaceContainerHigh">#E3EAE6</color>
     <color name="md_theme_surfaceContainerHighest">#DEE4E0</color>
     <color name="md_theme_primary_mediumContrast">#0E3F16</color>

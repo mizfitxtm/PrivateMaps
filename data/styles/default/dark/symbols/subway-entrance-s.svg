@@ -1,7 +1,7 @@
 <svg viewBox="0 0 16 16" width="12" height="12" xmlns="http://www.w3.org/2000/svg">
  <g fill-rule="evenodd">
-  <circle cx="8" cy="8" r="8" fill="#FFF" opacity=".4"/>
-  <circle cx="8" cy="8" r="7.059" fill="#3D3C36"/>
+  <rect x="0" y="0" width="16" height="16" rx="4" fill="#1B2238" opacity=".85"/>
+  <rect x="0.941" y="0.941" width="14.118" height="14.118" rx="3.17655" fill="#4C8DFF"/>
   <path d="m9.2857 8.4564v-3.4564h-2.5714v3.4564h-1.7143l3 3.5436 3-3.5436h-1.7143z" fill="#FFF" opacity=".6"/>
  </g>
 </svg>

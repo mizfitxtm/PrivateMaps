@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#777777" stroke-linecap="round" stroke-linejoin="round" width="14"
-    height="14" stroke-width="2">
+    height="14" stroke-width="2"><rect id="pm-tile" x="0" y="0" width="24" height="24" rx="5.28" fill="#5B6B8C" stroke="#1B2238" stroke-opacity=".85" stroke-width="0.96"/><g transform="translate(12 12) scale(0.66) translate(-12 -12)">
   <path d="M8 3v18"></path>
   <path d="M16 3v18"></path>
   <path d="M8 14h8"></path>
   <path d="M8 10h8"></path>
   <path d="M8 6h8"></path>
   <path d="M8 18h8"></path>
-</svg>
+</g></svg>

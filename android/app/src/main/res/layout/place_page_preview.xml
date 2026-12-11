@@ -36,11 +36,13 @@
       android:orientation="vertical">
       <com.google.android.material.textview.MaterialTextView
         android:id="@+id/tv__title"
+        android:textAllCaps="true"
+        android:textStyle="bold"
         android:textAlignment="viewStart"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:ellipsize="end"
-        android:fontFamily="@string/robotoMedium"
+        android:fontFamily="@font/roboto_condensed_medium"
         android:breakStrategy="high_quality"
         android:hyphenationFrequency="fullFast"
         android:maxLines="@integer/pp_title_lines"

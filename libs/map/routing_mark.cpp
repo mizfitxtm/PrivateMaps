@@ -59,8 +59,7 @@ RouteMarkPoint::RouteMarkPoint(m2::PointD const & ptOrg) : UserMark(ptOrg, Type:
 
 dp::Anchor RouteMarkPoint::GetAnchor() const
 {
-  if (m_markData.m_pointType == RouteMarkType::Finish)
-    return dp::Bottom;
+  // Private Maps draws the destination as a centred dot, not a flag.
   return dp::Center;
 }
 

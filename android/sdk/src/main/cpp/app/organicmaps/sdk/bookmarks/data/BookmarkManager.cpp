@@ -746,7 +746,7 @@ JNIEXPORT jint JNICALL Java_app_organicmaps_sdk_bookmarks_data_BookmarkManager_n
 }
 
 JNIEXPORT void JNICALL Java_app_organicmaps_sdk_bookmarks_data_BookmarkManager_nativeSetBookmarkParams(
-    JNIEnv * env, jclass, jlong bmk, jstring name, jint color, jstring descr)
+    JNIEnv * env, jclass, jlong bmk, jstring name, jint color, jint icon, jstring descr)
 {
   auto const * mark = getBookmark(bmk);
 
@@ -758,6 +758,8 @@ JNIEXPORT void JNICALL Java_app_organicmaps_sdk_bookmarks_data_BookmarkManager_n
   if (descr)
     kml::SetDefaultStr(bmData.m_description, jni::ToNativeString(env, descr));
   bmData.m_color.m_predefinedColor = kml::kOrderedPredefinedColors[color];
+  if (icon >= 0 && icon < static_cast<jint>(kml::BookmarkIcon::Count))
+    bmData.m_icon = static_cast<kml::BookmarkIcon>(icon);
 
   g_framework->ReplaceBookmark(static_cast<kml::MarkId>(bmk), bmData);
 }
