@@ -1,7 +1,7 @@
-<svg viewBox="0 0 16 17" width="12" height="13" xmlns="http://www.w3.org/2000/svg"><rect id="pm-tile" x="0" y="0" width="16" height="17" rx="3.52" fill="#4C8DFF" stroke="#1B2238" stroke-opacity=".85" stroke-width="0.64"/><g transform="translate(8 8.5) scale(0.66) translate(-8 -8.5)">
+<svg viewBox="0 0 16 17" width="12" height="13" xmlns="http://www.w3.org/2000/svg"><rect id="pm-tile" x="0" y="0" width="16" height="17" rx="3.52" fill="#EEEEF8" stroke="#14121F" stroke-width="0.64"/><g transform="translate(8 8.5) scale(0.66) translate(-8 -8.5)">
  <g>
-  <path d="m9.8 0h-8.8-1v1 2 2 11 1h1 2 2 2 2 2 2 1 1 1v-1-9.8c0-3.4-2.8-6.2-6.2-6.2z" fill="#fff" opacity=".4"/>
-  <polygon points="1 1 1 16 14 16 14 5 11.1 2" fill="#fff"/>
-  <path d="m15 16h-2v-9.8c0-1.8-1.4-3.2-3.2-3.2h-8.8v-2h8.8c2.9 0 5.2 2.3 5.2 5.2v9.8zm-4 0h-2v-11h0.6c0.8 0 1.4 0.6 1.4 1.4v9.6zm-4 0h-2v-11h0.6c0.8 0 1.4 0.6 1.4 1.4v9.6zm-4 0h-2v-11h0.6c0.8 0 1.4 0.6 1.4 1.4v9.6z" fill="#fff"/>
+  <path d="m9.8 0h-8.8-1v1 2 2 11 1h1 2 2 2 2 2 2 1 1 1v-1-9.8c0-3.4-2.8-6.2-6.2-6.2z" fill="#111111" opacity=".4"/>
+  <polygon points="1 1 1 16 14 16 14 5 11.1 2" fill="#111111"/>
+  <path d="m15 16h-2v-9.8c0-1.8-1.4-3.2-3.2-3.2h-8.8v-2h8.8c2.9 0 5.2 2.3 5.2 5.2v9.8zm-4 0h-2v-11h0.6c0.8 0 1.4 0.6 1.4 1.4v9.6zm-4 0h-2v-11h0.6c0.8 0 1.4 0.6 1.4 1.4v9.6zm-4 0h-2v-11h0.6c0.8 0 1.4 0.6 1.4 1.4v9.6z" fill="#111111"/>
  </g>
 </g></svg>

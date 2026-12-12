@@ -2,9 +2,9 @@
  <title>bookmaker-m</title>
  <g id="Page-2:-Night" fill="none" fill-rule="evenodd" opacity="1">
   <g id="bookmaker-m" fill-rule="nonzero">
-   <rect x="0" y="0" width="24" height="24" rx="6" fill="#140A24" opacity=".85"/>
-   <rect x="1.5" y="1.5" width="21" height="21" rx="5" fill="#51585E"/>
-   <path id="Shape" d="m15.8 5h-8.4c-0.77 0-1.4 0.63-1.4 1.4v11.2c0 0.77 0.63 1.4 1.4 1.4h8.4c0.77 0 1.4-0.63 1.4-1.4v-11.2c0-0.77-0.63-1.4-1.4-1.4zm-8.4 1.4h3.5v5.6l-1.75-1.05-1.75 1.05v-5.6z" fill="#000"/>
+   <rect x="0" y="0" width="24" height="24" rx="6" fill="#14121F"/>
+   <rect x="1" y="1" width="22" height="22" rx="4.95" fill="#EEEEF8"/>
+   <path id="Shape" d="m15.8 5h-8.4c-0.77 0-1.4 0.63-1.4 1.4v11.2c0 0.77 0.63 1.4 1.4 1.4h8.4c0.77 0 1.4-0.63 1.4-1.4v-11.2c0-0.77-0.63-1.4-1.4-1.4zm-8.4 1.4h3.5v5.6l-1.75-1.05-1.75 1.05v-5.6z" fill="#111111"/>
   </g>
  </g>
 </svg>

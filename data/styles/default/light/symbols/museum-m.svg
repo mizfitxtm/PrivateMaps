@@ -2,9 +2,9 @@
  <title>museum-m</title>
  <g transform="scale(1.5)" fill="none" fill-rule="evenodd">
   <g id="museum-m" fill-rule="nonzero">
-   <rect x="0" y="0" width="16" height="16" rx="4" fill="#1B2238" opacity=".85"/>
-   <rect x="0.6667" y="0.6667" width="14.6666" height="14.6666" rx="3.29999" fill="#FFD23F"/>
-   <path id="Shape" d="m3.4644 5.4802 4.5356-2.0158 4.5356 2.0158v1.0079h-1.0079v5.0396h1.0079v1.0079h-9.0712v-1.0079h1.0079v-5.0396h-1.0079zm2.419 1.0079v5.0396h1.4111v-5.0396zm2.9229 0v5.0396h1.4111v-5.0396z" fill="#fff"/>
+   <rect x="0" y="0" width="16" height="16" rx="4" fill="#14121F"/>
+   <rect x="0.6667" y="0.6667" width="14.6666" height="14.6666" rx="3.29999" fill="#FFF1C4"/>
+   <path id="Shape" d="m3.4644 5.4802 4.5356-2.0158 4.5356 2.0158v1.0079h-1.0079v5.0396h1.0079v1.0079h-9.0712v-1.0079h1.0079v-5.0396h-1.0079zm2.419 1.0079v5.0396h1.4111v-5.0396zm2.9229 0v5.0396h1.4111v-5.0396z" fill="#111111"/>
   </g>
  </g>
 </svg>

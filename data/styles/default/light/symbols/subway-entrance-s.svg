@@ -1,7 +1,7 @@
-<svg viewBox="0 0 16 16" width="12" height="12" xmlns="http://www.w3.org/2000/svg"><rect id="pm-tile" x="0" y="0" width="16" height="16" rx="3.52" fill="#4C8DFF" stroke="#1B2238" stroke-opacity=".85" stroke-width="0.64"/><g transform="translate(8 8) scale(0.66) translate(-8 -8)">
+<svg viewBox="0 0 16 16" width="12" height="12" xmlns="http://www.w3.org/2000/svg"><rect id="pm-tile" x="0" y="0" width="16" height="16" rx="3.52" fill="#EEEEF8" stroke="#14121F" stroke-width="0.64"/><g transform="translate(8 8) scale(0.66) translate(-8 -8)">
  <g fill-rule="evenodd">
-  <circle cx="8" cy="8" r="8" fill="#fff" opacity=".6"/>
-  <circle cx="8.059" cy="8.059" r="7.059" fill="#fff"/>
-  <path d="m9.2857 8.4564v-3.4564h-2.5714v3.4564h-1.7143l3 3.5436 3-3.5436h-1.7143z" fill="#fff"/>
+  <circle cx="8" cy="8" r="8" fill="#111111" opacity=".6"/>
+  <circle cx="8.059" cy="8.059" r="7.059" fill="#111111"/>
+  <path d="m9.2857 8.4564v-3.4564h-2.5714v3.4564h-1.7143l3 3.5436 3-3.5436h-1.7143z" fill="#111111"/>
  </g>
 </g></svg>

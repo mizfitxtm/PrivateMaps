@@ -2,9 +2,9 @@
  <title>kiosk-m</title>
  <g id="Page-2:-Night" fill="none" fill-rule="evenodd" opacity="1">
   <g id="kiosk-m" fill-rule="nonzero">
-   <rect x="0" y="0" width="24" height="24" rx="6" fill="#140A24" opacity=".85"/>
-   <rect x="1.5" y="1.5" width="21" height="21" rx="5" fill="#6B425C"/>
-   <path id="Shape" d="m5 6v1.8462h14v-1.8462h-14zm1.8667 12h10.267v-8.3077h-10.267v8.3077zm5.6-6.4615h2.8v4.6154h-2.8v-4.6154zm-3.7333 0h2.8v4.6154h-2.8v-4.6154z" fill="#000"/>
+   <rect x="0" y="0" width="24" height="24" rx="6" fill="#14121F"/>
+   <rect x="1" y="1" width="22" height="22" rx="4.95" fill="#EEEEF8"/>
+   <path id="Shape" d="m5 6v1.8462h14v-1.8462h-14zm1.8667 12h10.267v-8.3077h-10.267v8.3077zm5.6-6.4615h2.8v4.6154h-2.8v-4.6154zm-3.7333 0h2.8v4.6154h-2.8v-4.6154z" fill="#111111"/>
   </g>
  </g>
 </svg>

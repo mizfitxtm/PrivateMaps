@@ -10,6 +10,6 @@
   </linearGradient>
  </defs>
  <rect x="5" y="5" width="26" height="26" rx="5.2" filter="url(#filter1)" opacity=".35"/>
- <rect x="5" y="3" width="26" height="26" rx="5.2" fill="#B44CFF" stroke="#fff" stroke-width="2"/>
+ <rect x="5" y="3" width="26" height="26" rx="5.2" fill="#5EF0D6" stroke="#fff" stroke-width="2"/>
  <path d="m20 17.857h-4v4.643h-4v-8.3571l6-4.6429 6 4.6429v8.3571h-4z" fill="#fff"/>
 </svg>

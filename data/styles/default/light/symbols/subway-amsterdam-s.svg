@@ -1,9 +1,9 @@
-<svg viewBox="0 0 16 17" width="12" height="13" xmlns="http://www.w3.org/2000/svg"><rect id="pm-tile" x="0" y="0" width="16" height="17" rx="3.52" fill="#4C8DFF" stroke="#1B2238" stroke-opacity=".85" stroke-width="0.64"/><g transform="translate(8 8.5) scale(0.66) translate(-8 -8.5)">
+<svg viewBox="0 0 16 17" width="12" height="13" xmlns="http://www.w3.org/2000/svg"><rect id="pm-tile" x="0" y="0" width="16" height="17" rx="3.52" fill="#EEEEF8" stroke="#14121F" stroke-width="0.64"/><g transform="translate(8 8.5) scale(0.66) translate(-8 -8.5)">
  <g>
-  <rect width="16" height="17" fill="#fff" opacity=".6"/>
-  <rect x="1" y="1" width="14" height="15" fill="#fff"/>
-  <polygon points="10.4 3 8 8.1 8 8 5.6 3 4 3 4 11 6 11 6 7.3 7.7 11 8.2 11 10 7.2 10 11 12 11 12 3" fill="#fff"/>
-  <rect x="1" y="13" width="14" height="3" fill="#fff"/>
-  <rect x="4" y="14" width="8" height="1" fill="#fff"/>
+  <rect width="16" height="17" fill="#111111" opacity=".6"/>
+  <rect x="1" y="1" width="14" height="15" fill="#111111"/>
+  <polygon points="10.4 3 8 8.1 8 8 5.6 3 4 3 4 11 6 11 6 7.3 7.7 11 8.2 11 10 7.2 10 11 12 11 12 3" fill="#111111"/>
+  <rect x="1" y="13" width="14" height="3" fill="#111111"/>
+  <rect x="4" y="14" width="8" height="1" fill="#111111"/>
  </g>
 </g></svg>

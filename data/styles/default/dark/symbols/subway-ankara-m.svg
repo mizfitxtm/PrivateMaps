@@ -1,7 +1,7 @@
-<svg viewBox="0 0 30 30" width="18" height="18" xmlns="http://www.w3.org/2000/svg"><rect id="pm-tile" x="0" y="0" width="30" height="30" rx="6.6" fill="#4C8DFF" stroke="#1B2238" stroke-opacity=".85" stroke-width="1.2"/><g transform="translate(15 15) scale(0.66) translate(-15 -15)">
+<svg viewBox="0 0 30 30" width="18" height="18" xmlns="http://www.w3.org/2000/svg"><rect id="pm-tile" x="0" y="0" width="30" height="30" rx="6.6" fill="#EEEEF8" stroke="#14121F" stroke-width="1.2"/><g transform="translate(15 15) scale(0.66) translate(-15 -15)">
  <g>
-  <polygon points="28.9 14.3 15.6 1 15 0.4 14.4 1 1.1 14.3 0.5 14.9 1.1 15.5 14.4 28.8 15 29.4 15.6 28.8 28.9 15.5 29.5 14.9" fill="#fff" opacity=".4"/>
+  <polygon points="28.9 14.3 15.6 1 15 0.4 14.4 1 1.1 14.3 0.5 14.9 1.1 15.5 14.4 28.8 15 29.4 15.6 28.8 28.9 15.5 29.5 14.9" fill="#111111" opacity=".4"/>
   <rect transform="rotate(-45 15.066 14.917)" x="5.616" y="5.467" width="18.9" height="18.9" fill="maroon"/>
-  <polygon points="21.6 19 18.5 9.8 15.1 15.6 11.6 9.8 8.5 19 11.7 19 12.4 15.1 15 19.4 17.7 15.3 18.3 19" fill="#fff" opacity=".6"/>
+  <polygon points="21.6 19 18.5 9.8 15.1 15.6 11.6 9.8 8.5 19 11.7 19 12.4 15.1 15 19.4 17.7 15.3 18.3 19" fill="#111111" opacity=".6"/>
  </g>
 </g></svg>

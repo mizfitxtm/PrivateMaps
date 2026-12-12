@@ -2,9 +2,9 @@
  <title>christian-s</title>
  <g id="Page-2:-Night" fill="none" fill-rule="evenodd" opacity="1">
   <g id="christian-s" fill-rule="nonzero">
-   <rect x="0" y="0" width="16" height="16" rx="4" fill="#1B2238" opacity=".85"/>
-   <rect x="1" y="1" width="14" height="14" rx="3.15" fill="#6E4426"/>
-   <polygon id="Path" points="9.0015 5 9.0015 3 7.0015 3 7.0015 5 5 5 5 6.9302 7.0015 6.9535 7.0015 13 9.0015 13 9.0015 6.9767 11 7 11 5" fill="#000"/>
+   <rect x="0" y="0" width="16" height="16" rx="4" fill="#14121F"/>
+   <rect x="1" y="1" width="14" height="14" rx="3.15" fill="#EEEEF8"/>
+   <polygon id="Path" points="9.0015 5 9.0015 3 7.0015 3 7.0015 5 5 5 5 6.9302 7.0015 6.9535 7.0015 13 9.0015 13 9.0015 6.9767 11 7 11 5" fill="#111111"/>
   </g>
  </g>
 </svg>
