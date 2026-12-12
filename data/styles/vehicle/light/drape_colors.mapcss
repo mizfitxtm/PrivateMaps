@@ -53,8 +53,8 @@ colors
   Arrow3DObsolete-color: #B8BCC8;
   Arrow3DObsolete-opacity: 0.72;
   Arrow3DShadow-color: #3C3C3C;
-  Arrow3DShadow-opacity: 0.24;
-  Arrow3DOutline-color: #14121F;
+  Arrow3DShadow-opacity: 0;
+  Arrow3DOutline-color: #2E3034;
   TrackHumanSpeed-color: #1D339E;
   TrackCarSpeed-color: #7C8EDE;
   TrackPlaneSpeed-color: #A8B7ED;

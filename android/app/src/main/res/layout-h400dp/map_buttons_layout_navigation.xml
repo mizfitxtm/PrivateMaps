@@ -67,23 +67,6 @@
     android:padding="@dimen/nav_frame_padding"
     app:layout_constraintBottom_toBottomOf="parent"
     app:layout_constraintEnd_toEndOf="parent">
-    <com.google.android.material.button.MaterialButton
-      android:id="@+id/pm_toggle_3d"
-      android:layout_width="56dp"
-      android:layout_height="56dp"
-      android:layout_marginBottom="@dimen/margin_half"
-      android:insetTop="0dp"
-      android:insetBottom="0dp"
-      android:padding="0dp"
-      android:backgroundTint="#F21B2238"
-      android:textColor="@android:color/white"
-      android:textSize="16sp"
-      android:textStyle="bold"
-      app:cornerRadius="28dp"
-      app:layout_constraintBottom_toTopOf="@+id/zoom_buttons_container"
-      app:layout_constraintEnd_toEndOf="parent"
-      android:contentDescription="@string/pm_toggle_3d"
-      tools:text="3D" />
     <include
       layout="@layout/map_buttons_zoom"
       android:layout_width="wrap_content"

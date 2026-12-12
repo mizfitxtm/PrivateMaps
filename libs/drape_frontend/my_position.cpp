@@ -146,14 +146,7 @@ void MyPosition::RenderAccuracy(ref_ptr<dp::GraphicsContext> context, ref_ptr<gp
 void MyPosition::RenderMyPosition(ref_ptr<dp::GraphicsContext> context, ref_ptr<gpu::ProgramManager> mng,
                                   ScreenBase const & screen, int zoomLevel, FrameValues const & frameValues)
 {
-  if (m_showAzimuth)
-  {
-    CHECK(m_arrow3d != nullptr, ());
-    m_arrow3d->SetPosition(m2::PointD(m_position));
-    m_arrow3d->SetAzimuth(m_azimuth);
-    m_arrow3d->Render(context, mng, screen, m_isRoutingMode);
-  }
-  else
+  // Private Maps: the grey disc is always drawn; the heading arrow sits on top of it.
   {
     gpu::ShapesProgramParams params;
     frameValues.SetTo(params);
@@ -166,6 +159,13 @@ void MyPosition::RenderMyPosition(ref_ptr<dp::GraphicsContext> context, ref_ptr<
     params.m_position = glsl::vec3(pos.x, pos.y, dp::depth::kMyPositionMarkDepth);
     params.m_azimut = -(m_azimuth + static_cast<float>(screen.GetAngle()));
     RenderPart(context, mng, params, MyPositionPoint);
+  }
+  if (m_showAzimuth)
+  {
+    CHECK(m_arrow3d != nullptr, ());
+    m_arrow3d->SetPosition(m2::PointD(m_position));
+    m_arrow3d->SetAzimuth(m_azimuth);
+    m_arrow3d->Render(context, mng, screen, m_isRoutingMode);
   }
 }
 

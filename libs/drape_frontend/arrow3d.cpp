@@ -40,9 +40,9 @@ namespace df
 {
 namespace arrow3d
 {
-double constexpr kArrowSize = 12.0;
+double constexpr kArrowSize = 7.0;  // Private Maps: small arrow inside the grey disc
 double constexpr kArrow3dScaleMin = 1.0;
-double constexpr kArrow3dScaleMax = 2.2;
+double constexpr kArrow3dScaleMax = 1.0;  // fixed size so it stays inside the disc
 int constexpr kArrow3dMinZoom = 16;
 }  // namespace arrow3d
 

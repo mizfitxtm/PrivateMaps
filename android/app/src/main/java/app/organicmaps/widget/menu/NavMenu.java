@@ -21,6 +21,7 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.preference.PreferenceManager;
 import app.organicmaps.R;
+import app.organicmaps.maplayer.MapButtonsController;
 import app.organicmaps.maplayer.MapButtonsViewModel;
 import app.organicmaps.sdk.Framework;
 import app.organicmaps.sdk.routing.RoutingInfo;
@@ -105,7 +106,23 @@ public class NavMenu
     mHeaderFrame = bottomFrame.findViewById(R.id.line_frame);
     mOnMenuSizeChangedListener = onMenuSizeChangedListener;
     mHeaderFrame.addOnLayoutChangeListener((view, i, i1, i2, i3, i4, i5, i6, i7) -> setPeekHeight());
-    mNavBottomSheetBehavior = BottomSheetBehavior.from(mActivity.findViewById(R.id.nav_bottom_sheet));
+    final View sheet = mActivity.findViewById(R.id.nav_bottom_sheet);
+    mNavBottomSheetBehavior = BottomSheetBehavior.from(sheet);
+    // Private Maps: two stops; first swipe shows the controls row, second adds search and saved places.
+    mNavBottomSheetBehavior.setFitToContents(false);
+    final View moreRows = bottomFrame.findViewById(R.id.pm_nav_more);
+    sheet.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> {
+      final int parent = ((View) v.getParent()).getHeight();
+      if (parent <= 0)
+        return;
+      // Everything but the second-stage rows, nav-bar padding included.
+      final float half = Math.min(0.99f, (v.getHeight() - moreRows.getHeight()) / (float) parent);
+      final int expandedOffset = Math.max(0, parent - v.getHeight());
+      if (half != mNavBottomSheetBehavior.getHalfExpandedRatio())
+        mNavBottomSheetBehavior.setHalfExpandedRatio(half);
+      if (expandedOffset != mNavBottomSheetBehavior.getExpandedOffset())
+        mNavBottomSheetBehavior.setExpandedOffset(expandedOffset);
+    });
     mBottomSheetBackground = mActivity.findViewById(R.id.nav_bottom_sheet_background);
     mBottomSheetBackground.setOnClickListener(v -> collapseNavBottomSheet());
     mBottomSheetBackground.setVisibility(View.GONE);
@@ -156,13 +173,29 @@ public class NavMenu
     mTrackRecording = bottomFrame.findViewById(R.id.track_recording);
 
     // Bottom frame buttons.
-    ShapeableImageView mSettings = bottomFrame.findViewById(R.id.settings);
+    View mSettings = bottomFrame.findViewById(R.id.settings);
     mSettings.setOnClickListener(v -> onSettingsClicked());
     mTts = bottomFrame.findViewById(R.id.tts_volume);
     mTts.setOnClickListener(v -> onTtsClicked());
     MaterialButton stop = bottomFrame.findViewById(R.id.stop);
     stop.setOnClickListener(v -> onStopClicked());
     mTrackRecording.setOnClickListener(v -> onTrackRecordingClicked());
+    bottomFrame.findViewById(R.id.pm_nav_search).setOnClickListener(v -> mapButton(MapButtonsController.MapButtons.search));
+    bottomFrame.findViewById(R.id.pm_nav_saved).setOnClickListener(v -> mapButton(MapButtonsController.MapButtons.bookmarks));
+    final MaterialButton toggle3d = bottomFrame.findViewById(R.id.pm_nav_3d);
+    // Shows the mode a tap switches to; saved like the Settings perspective switch.
+    final Runnable label3d = () -> {
+      final Framework.Params3dMode mode = new Framework.Params3dMode();
+      Framework.nativeGet3dMode(mode);
+      toggle3d.setText(mode.enabled ? "2D" : "3D");
+    };
+    label3d.run();
+    toggle3d.setOnClickListener(v -> {
+      final Framework.Params3dMode mode = new Framework.Params3dMode();
+      Framework.nativeGet3dMode(mode);
+      Framework.nativeSet3dMode(!mode.enabled, mode.buildings);
+      label3d.run();
+    });
     new ViewModelProvider(mActivity)
             .get(MapButtonsViewModel.class)
             .getTrackRecorderState()
@@ -229,6 +262,13 @@ public class NavMenu
       getString(mActivity, R.string.pref_nav_menu_final_destination), true);
   }
 
+  private void mapButton(MapButtonsController.MapButtons button)
+  {
+    collapseNavBottomSheet();
+    if (mActivity instanceof MapButtonsController.MapButtonClickListener listener)
+      listener.onMapButtonClick(button);
+  }
+
   private void onStopClicked()
   {
     mNavMenuListener.onStopClicked();
@@ -262,7 +302,7 @@ public class NavMenu
 
   private void toggleNavMenu()
   {
-    if (getBottomSheetState() == BottomSheetBehavior.STATE_EXPANDED)
+    if (getBottomSheetState() != BottomSheetBehavior.STATE_COLLAPSED)
       collapseNavBottomSheet();
     else
       expandNavBottomSheet();
@@ -300,7 +340,7 @@ public class NavMenu
 
   public void expandNavBottomSheet()
   {
-    mNavBottomSheetBehavior.setState(BottomSheetBehavior.STATE_EXPANDED);
+    mNavBottomSheetBehavior.setState(BottomSheetBehavior.STATE_HALF_EXPANDED);
   }
 
   public int getBottomSheetState()
