@@ -175,6 +175,10 @@ final class RoutingBottomMenuController implements View.OnClickListener
     saveButton.setContentDescription(mContext.getString(R.string.save));
     saveButton.setIcon(AppCompatResources.getDrawable(mContext, R.drawable.ic_bookmark_add));
     saveButton.setEnabled(true);
+    // Private Maps: turn list is opt-in (Settings → Navigation).
+    UiUtils.showIf(androidx.preference.PreferenceManager.getDefaultSharedPreferences(mContext)
+                       .getBoolean(mContext.getString(R.string.pref_pm_turn_list), false),
+                   mAltitudeChartFrame.findViewById(R.id.btn__directions_preview));
   }
 
   void hideAltitudeChartAndRoutingDetails()
