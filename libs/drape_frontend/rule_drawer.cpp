@@ -1,4 +1,5 @@
 #include "drape_frontend/rule_drawer.hpp"
+#include "drape_frontend/pm_hidden_types.hpp"
 
 #include "drape_frontend/apply_feature_functors.hpp"
 #include "drape_frontend/engine_context.hpp"
@@ -429,7 +430,9 @@ void RuleDrawer::operator()(FeatureType & f)
   if (ftypes::IsCoastlineChecker::Instance()(types) && !CheckCoastlines(f))
     return;
 
-  Stylist const s(f, m_zoomLevel, m_deviceLang);
+  Stylist s(f, m_zoomLevel, m_deviceLang);
+  if ((s.m_symbolRule || s.m_captionRule) && IsHiddenPoi(types))
+    s.m_symbolRule = nullptr, s.m_captionRule = nullptr;
 
   // No drawing rules.
   if (!s.m_symbolRule && !s.m_captionRule && !s.m_houseNumberRule && s.m_lineRules.empty() && !s.m_areaRule &&

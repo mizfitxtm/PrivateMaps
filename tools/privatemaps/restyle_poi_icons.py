@@ -93,12 +93,30 @@ def restyle_glyph(path):
     path.write_text(s[:m.end()] + body + "</svg>\n")
     return True
 
+RECT = re.compile(r'<rect\b[^>]*/>')
+RECT_TILE_ICONS = re.compile(r"^(bus|taxi|bicycle-rental|subway)-x(m|s|vs)\.svg$")
+
+def restyle_rect_tile(path):
+    """Transit icons already drawn as halo + coloured rounded rect: recolour tile, outline and glyph."""
+    s = path.read_text()
+    rects = RECT.findall(s)[:2]
+    if len(rects) != 2 or "pm-rtile" in s:
+        return False
+    halo, tile = rects
+    s = s.replace(halo, "\0HALO\0", 1).replace(tile, "\0TILE\0", 1)
+    s = COLOUR_ATTR.sub(lambda c: f'{c.group(1)}="{GLYPH}"', s)
+    s = s.replace("\0HALO\0", re.sub(r'\b(fill|opacity)="[^"]*"', "", halo).replace("<rect", '<rect id="pm-rtile" fill="#14121F"', 1))
+    s = s.replace("\0TILE\0", re.sub(r'\bfill="[^"]*"', f'fill="{colour_for(path.stem, DEFAULT_TILE)}"', tile))
+    path.write_text(s)
+    return True
+
 def main(root):
     files = list(pathlib.Path(root).glob("data/styles/default/*/symbols/*.svg"))
     n = sum(restyle_search_result(p) if p.name.startswith("search-result") else restyle(p)
             for p in files if not p.name.startswith("bookmark-"))
     # Second pass: whatever is still a bare glyph gets a tile.
     n += sum(restyle_glyph(p) for p in files if re.search(r"-[ms]\.svg$", p.name))
+    n += sum(restyle_rect_tile(p) for p in files if RECT_TILE_ICONS.match(p.name))
     print(f"restyled {n} icons")
     return n
 

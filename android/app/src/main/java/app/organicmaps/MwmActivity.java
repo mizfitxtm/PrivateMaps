@@ -727,6 +727,55 @@ public class MwmActivity extends BaseMwmFragmentActivity
   }
 
   // Category bar tile: show every place of that category on the map, like a map legend filter.
+  // Private Maps: map types each rail tile hides on long-press, in rail order.
+  private static final String[][] RAIL_TYPES = {
+      {"amenity-restaurant", "amenity-cafe", "amenity-fast_food", "amenity-bar", "amenity-pub", "amenity-food_court",
+       "amenity-ice_cream", "amenity-biergarten"},
+      {"amenity-bank", "amenity-atm", "amenity-bureau_de_change"},
+      {"shop"},
+      {"tourism-hotel", "tourism-motel", "tourism-hostel", "tourism-guest_house", "tourism-apartment"},
+      {"public_transport", "railway-station", "railway-halt", "railway-subway_entrance", "railway-tram_stop",
+       "highway-bus_stop", "amenity-bus_station", "amenity-taxi", "amenity-ferry_terminal"},
+      {"amenity-fuel", "amenity-charging_station"},
+      {"amenity-hospital", "amenity-clinic", "amenity-doctors", "amenity-dentist", "amenity-pharmacy", "healthcare"},
+      {"tourism-attraction", "tourism-museum", "tourism-viewpoint", "tourism-artwork", "tourism-gallery", "historic"},
+      {"amenity-cinema", "amenity-theatre", "amenity-nightclub", "amenity-casino", "amenity-arts_centre"}};
+  private static final String PREF_HIDDEN_RAIL = "PmHiddenRailTiles";
+
+  public static void initCategoryRailHiding(@androidx.annotation.Nullable android.view.ViewGroup rail)
+  {
+    if (rail == null)
+      return;
+    final android.content.SharedPreferences prefs =
+        androidx.preference.PreferenceManager.getDefaultSharedPreferences(rail.getContext());
+    for (int i = 0; i < rail.getChildCount() && i < RAIL_TYPES.length; i++)
+    {
+      final String key = String.valueOf(i);
+      rail.getChildAt(i).setOnLongClickListener(v -> {
+        final java.util.Set<String> hidden = new java.util.HashSet<>(prefs.getStringSet(PREF_HIDDEN_RAIL, java.util.Set.of()));
+        if (!hidden.remove(key))
+          hidden.add(key);
+        prefs.edit().putStringSet(PREF_HIDDEN_RAIL, hidden).apply();
+        applyRailHiding(rail, hidden);
+        return true;
+      });
+    }
+    applyRailHiding(rail, prefs.getStringSet(PREF_HIDDEN_RAIL, java.util.Set.of()));
+  }
+
+  private static void applyRailHiding(@NonNull android.view.ViewGroup rail, @NonNull java.util.Set<String> hidden)
+  {
+    final java.util.List<String> types = new java.util.ArrayList<>();
+    for (int i = 0; i < rail.getChildCount() && i < RAIL_TYPES.length; i++)
+    {
+      final boolean off = hidden.contains(String.valueOf(i));
+      rail.getChildAt(i).setAlpha(off ? 0.3f : 1f);
+      if (off)
+        types.addAll(java.util.Arrays.asList(RAIL_TYPES[i]));
+    }
+    Framework.nativeSetHiddenPoiTypes(types.toArray(new String[0]));
+  }
+
   public void onCategoryRailClick(@NonNull View v)
   {
     final String query = v.getTag() + " ";

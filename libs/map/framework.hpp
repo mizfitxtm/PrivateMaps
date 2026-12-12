@@ -648,6 +648,8 @@ public:
 
   // Private Maps: offline business matches shown as search pins next to the engine's own.
   void SetPrivateSearchMarks(std::vector<std::pair<m2::PointD, std::string>> && marks);
+  // Private Maps: hide map icons whose type starts with one of these ("shop", "amenity-restaurant").
+  void SetHiddenPoiTypes(std::vector<std::string> const & typePrefixes);
 
 private:
   std::vector<std::pair<m2::PointD, std::string>> m_privateSearchMarks;

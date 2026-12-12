@@ -1230,6 +1230,18 @@ JNIEXPORT void JNICALL Java_app_organicmaps_sdk_Framework_nativePokeSearchInView
   frm()->GetSearchAPI().PokeSearchInViewport();
 }
 
+JNIEXPORT void JNICALL Java_app_organicmaps_sdk_Framework_nativeSetHiddenPoiTypes(JNIEnv * env, jclass,
+                                                                                   jobjectArray typePrefixes)
+{
+  std::vector<std::string> prefixes;
+  for (jsize i = 0, n = env->GetArrayLength(typePrefixes); i < n; ++i)
+  {
+    jni::TScopedLocalRef s(env, env->GetObjectArrayElement(typePrefixes, i));
+    prefixes.push_back(jni::ToNativeString(env, static_cast<jstring>(s.get())));
+  }
+  frm()->SetHiddenPoiTypes(prefixes);
+}
+
 JNIEXPORT void JNICALL Java_app_organicmaps_sdk_Framework_nativeSetPrivateSearchMarks(JNIEnv * env, jclass,
                                                                                       jdoubleArray lats,
                                                                                       jdoubleArray lons,

@@ -158,6 +158,8 @@ set(SRC
   route_renderer.hpp
   route_shape.cpp
   route_shape.hpp
+  pm_hidden_types.cpp
+  pm_hidden_types.hpp
   rule_drawer.cpp
   rule_drawer.hpp
   scenario_manager.cpp

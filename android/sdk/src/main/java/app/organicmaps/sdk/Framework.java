@@ -113,6 +113,9 @@ public class Framework
   // Private Maps: offline business matches drawn as search pins.
   public static native void nativeSetPrivateSearchMarks(double[] lats, double[] lons, String[] names);
 
+  // Private Maps: hide map icons of these types ("shop", "amenity-restaurant").
+  public static native void nativeSetHiddenPoiTypes(String[] typePrefixes);
+
   public static native DistanceAndAzimut nativeGetDistanceAndAzimuth(double dstMerX, double dstMerY, double srcLat,
                                                                      double srcLon, double north);
 

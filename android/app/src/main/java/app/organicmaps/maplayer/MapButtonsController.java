@@ -115,6 +115,8 @@ public class MapButtonsController extends Fragment
       mFrame = inflater.inflate(R.layout.map_buttons_layout_planning, container, false);
     else
       mFrame = inflater.inflate(R.layout.map_buttons_layout_regular, container, false);
+    // Private Maps: long-press on category tiles hides that kind of place.
+    MwmActivity.initCategoryRailHiding(mFrame.findViewById(R.id.map_category_rail));
 
     mInnerLeftButtonsFrame = mFrame.findViewById(R.id.map_buttons_inner_left);
     mInnerRightButtonsFrame = mFrame.findViewById(R.id.map_buttons_inner_right);

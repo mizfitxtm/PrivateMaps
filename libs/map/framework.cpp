@@ -1,4 +1,5 @@
 #include "map/framework.hpp"
+#include "drape_frontend/pm_hidden_types.hpp"
 
 #include "map/benchmark_tools.hpp"
 #include "map/bookmark.hpp"
@@ -1533,6 +1534,23 @@ void Framework::AddPrivateSearchMarks(BookmarkManager::EditSession & editSession
 {
   for (auto const & [point, name] : m_privateSearchMarks)
     editSession.CreateUserMark<SearchMarkPoint>(point)->SetMatchedName(name);
+}
+
+void Framework::SetHiddenPoiTypes(std::vector<std::string> const & typePrefixes)
+{
+  std::unordered_set<uint32_t> types;
+  for (auto const & prefix : typePrefixes)
+  {
+    auto const path = strings::Tokenize(prefix, "-");
+    if (path.empty() || path.size() > 2)
+      continue;
+    if (uint32_t const t = classif().GetTypeByPathSafe(path); t != Classificator::INVALID_TYPE)
+      types.insert(t);
+  }
+  df::SetHiddenPoiTypes(std::move(types));
+  // Re-read visible tiles; a full style reload trips a debug assert in transit labels.
+  if (m_drapeEngine)
+    m_drapeEngine->InvalidateRect(mercator::Bounds::FullRect());
 }
 
 void Framework::SetPrivateSearchMarks(std::vector<std::pair<m2::PointD, std::string>> && marks)

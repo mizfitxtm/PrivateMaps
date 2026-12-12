@@ -80,6 +80,8 @@
       android:layout_marginStart="@dimen/margin_half"
       android:minWidth="@dimen/start_button_width"
       android:text="@string/p2p_start"
+      android:textColor="#FFFFFF"
+      android:textStyle="bold"
       tools:showIn="@layout/menu_route_plan_line"
       android:layout_gravity="center_vertical" />
   </LinearLayout>
