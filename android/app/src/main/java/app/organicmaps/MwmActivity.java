@@ -1447,6 +1447,9 @@ public class MwmActivity extends BaseMwmFragmentActivity
   {
     // This will open the place page
     mPlacePageViewModel.setMapObject((MapObject) data);
+    final String[] contact = app.organicmaps.search.PrivatePlaces.sPendingContact;
+    app.organicmaps.search.PrivatePlaces.sPendingContact = null;
+    app.organicmaps.search.PrivatePlaces.showContact(this, contact);
   }
 
   @Override

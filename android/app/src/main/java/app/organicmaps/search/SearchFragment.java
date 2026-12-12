@@ -453,17 +453,19 @@ public class SearchFragment extends BaseMwmFragment implements SearchListener, C
           MapObject.createMapObject(FeatureId.EMPTY, MapObject.SEARCH, title, subtitle, result.lat, result.lon);
       RoutingController.get().onPoiSelected(point);
     }
-    else if (resultIndex >= mNativeResults.length)
+    else if (mPrivateResults.contains(result))
     {
       // Offline business listing: show it as a named point on the map.
       final String uri = "geo:" + result.lat + "," + result.lon + "?q=" + result.lat + "," + result.lon + "("
                        + android.net.Uri.encode(result.name) + ")";
       if (Framework.nativeParseAndSetApiUrl(uri) == app.organicmaps.sdk.api.RequestType.MAP)
         app.organicmaps.sdk.Map.executeMapApiRequest();
+      // The map screen shows phone/website once the place opens (this search screen closes now).
+      PrivatePlaces.sPendingContact = PrivatePlaces.EXTRAS.get(result);
     }
     else
     {
-      SearchEngine.INSTANCE.showResult(resultIndex);
+      SearchEngine.INSTANCE.showResult(resultIndex - mLeadCount);
     }
 
     mToolbarController.deactivate();
@@ -605,14 +607,23 @@ public class SearchFragment extends BaseMwmFragment implements SearchListener, C
   }
 
   @NonNull
+  // Offline results shown before the map's own; native indexes are shifted by this.
+  private int mLeadCount;
+
   private SearchResult[] mergeResults(@NonNull SearchResult[] nativeResults)
   {
     final java.util.Set<String> names = new java.util.HashSet<>();
     for (SearchResult r : nativeResults)
       names.add(r.name.toLowerCase());
-    final List<SearchResult> all = new ArrayList<>(Arrays.asList(nativeResults));
+    // Offline house-number matches go first: that is where the map's own data is weakest.
+    final List<SearchResult> all = new ArrayList<>();
     for (SearchResult r : mPrivateResults)
-      if (names.add(r.name.toLowerCase()))
+      if (PrivatePlaces.isAddress(r) && names.add(r.name.toLowerCase()))
+        all.add(r);
+    mLeadCount = all.size();
+    all.addAll(Arrays.asList(nativeResults));
+    for (SearchResult r : mPrivateResults)
+      if (!PrivatePlaces.isAddress(r) && names.add(r.name.toLowerCase()))
         all.add(r);
     return all.toArray(new SearchResult[0]);
   }
