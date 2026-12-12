@@ -305,7 +305,7 @@ public final class Config
     @NonNull
     public static String getUiThemeSettings()
     {
-      final String res = getString(KEY_UI_THEME_SETTINGS, NIGHT);
+      final String res = getString(KEY_UI_THEME_SETTINGS, AUTO); // light by day, dark by night
       if (isValid(res) || isAuto(res) || isNavAuto(res))
         return res;
 

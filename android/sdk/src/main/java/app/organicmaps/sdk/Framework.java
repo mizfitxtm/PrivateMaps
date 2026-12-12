@@ -114,7 +114,10 @@ public class Framework
   public static native void nativeSetPrivateSearchMarks(double[] lats, double[] lons, String[] names);
 
   // Private Maps: hide map icons of these types ("shop", "amenity-restaurant").
-  public static native void nativeSetHiddenPoiTypes(String[] typePrefixes);
+  public static native void nativeSetHiddenPoiTypes(String[] typePrefixes, boolean hideHouseNumbers, boolean simpleMap);
+
+  // Private Maps: route trail colour 0xRRGGBB; 0 restores the style colour.
+  public static native void nativeSetRouteColor(int rgb);
 
   public static native DistanceAndAzimut nativeGetDistanceAndAzimuth(double dstMerX, double dstMerY, double srcLat,
                                                                      double srcLon, double north);

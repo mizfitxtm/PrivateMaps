@@ -14,6 +14,8 @@ inline std::string const kTransitTextPrefix = "text_";
 inline std::string const kTransitLinePrefix = "line_";
 
 dp::Color GetColorConstant(ColorConstant const & constant);
+// Private Maps: user-chosen colours that win over the style (e.g. the route trail); empty map clears them.
+void SetColorOverrides(std::map<std::string, dp::Color> overrides);
 std::map<std::string, dp::Color> const & GetTransitClearColors();
 void LoadTransitColors();
 

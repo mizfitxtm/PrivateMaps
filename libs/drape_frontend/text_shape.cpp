@@ -23,6 +23,7 @@
 #include "base/assert.hpp"
 
 #include <algorithm>
+#include <cmath>
 #include <utility>
 
 namespace df
@@ -132,6 +133,9 @@ public:
       pivot.y -= halfHeight;
     }
 
+    // Private Maps: transit labels can get a NaN pivot while the style reloads (day/night switch); skip them.
+    if (std::isnan(x) || std::isnan(y) || std::isnan(pivot.x) || std::isnan(pivot.y))
+      return m2::RectD();
     return m2::RectD(std::min(x, pivot.x), std::min(y, pivot.y), std::max(x, pivot.x), std::max(y, pivot.y));
   }
 

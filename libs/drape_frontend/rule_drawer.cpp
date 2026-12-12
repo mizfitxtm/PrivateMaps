@@ -431,8 +431,10 @@ void RuleDrawer::operator()(FeatureType & f)
     return;
 
   Stylist s(f, m_zoomLevel, m_deviceLang);
-  if ((s.m_symbolRule || s.m_captionRule) && IsHiddenPoi(types))
+  if ((s.m_symbolRule || s.m_captionRule) && (IsHiddenPoi(types) || IsHiddenInSimpleMap(types)))
     s.m_symbolRule = nullptr, s.m_captionRule = nullptr;
+  if (AreHouseNumbersHidden())
+    s.m_houseNumberRule = nullptr;
 
   // No drawing rules.
   if (!s.m_symbolRule && !s.m_captionRule && !s.m_houseNumberRule && s.m_lineRules.empty() && !s.m_areaRule &&

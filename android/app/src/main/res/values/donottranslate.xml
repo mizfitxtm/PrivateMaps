@@ -31,6 +31,17 @@
   <string name="pref_osm_profile" translatable="false">Osm profile</string>
   <string name="pref_auto_zoom" translatable="false">AutoZoom</string>
   <string name="pref_pm_turn_list" translatable="false">PmTurnList</string>
+  <string name="pref_pm_trail_color" translatable="false">PmTrailColor</string>
+  <string name="pref_pm_house_numbers" translatable="false">PmHouseNumbers</string>
+  <string name="pref_pm_nav_places" translatable="false">PmNavPlaces</string>
+  <string-array name="pm_trail_color_values" translatable="false">
+    <item>FF2E88</item>
+    <item>2EE6C1</item>
+    <item>A06BFF</item>
+    <item>FF8A2E</item>
+    <item>2E9BFF</item>
+    <item>FFD23F</item>
+  </string-array>
   <string name="pref_font_scale_factor" translatable="false">FontScaleFactor</string>
   <string name="pref_use_mobile_data" translatable="false">UseMobileData</string>
   <string name="pref_settings_general" translatable="false">GeneralSettings</string>

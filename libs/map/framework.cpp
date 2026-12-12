@@ -1,5 +1,6 @@
 #include "map/framework.hpp"
 #include "drape_frontend/pm_hidden_types.hpp"
+#include "drape_frontend/color_constants.hpp"
 
 #include "map/benchmark_tools.hpp"
 #include "map/bookmark.hpp"
@@ -1536,8 +1537,28 @@ void Framework::AddPrivateSearchMarks(BookmarkManager::EditSession & editSession
     editSession.CreateUserMark<SearchMarkPoint>(point)->SetMatchedName(name);
 }
 
-void Framework::SetHiddenPoiTypes(std::vector<std::string> const & typePrefixes)
+void Framework::SetRouteColor(uint32_t rgb)
 {
+  std::map<std::string, dp::Color> overrides;
+  if (rgb != 0)
+  {
+    auto const r = static_cast<uint8_t>(rgb >> 16), g = static_cast<uint8_t>(rgb >> 8), b = static_cast<uint8_t>(rgb);
+    dp::Color const color(r, g, b, 255);
+    // Darker edge so the trail reads on light and dark maps.
+    dp::Color const outline(r * 6 / 10, g * 6 / 10, b * 6 / 10, 255);
+    for (char const * name : {"Route", "RoutePedestrian", "RouteBicycle"})
+      overrides.emplace(name, color);
+    overrides.emplace("RouteOutline", outline);
+  }
+  df::SetColorOverrides(std::move(overrides));
+  if (m_drapeEngine)
+    m_drapeEngine->InvalidateRect(mercator::Bounds::FullRect());
+}
+
+void Framework::SetHiddenPoiTypes(std::vector<std::string> const & typePrefixes, bool hideHouseNumbers, bool simpleMap)
+{
+  df::SetHouseNumbersHidden(hideHouseNumbers);
+  df::SetSimpleMap(simpleMap);
   std::unordered_set<uint32_t> types;
   for (auto const & prefix : typePrefixes)
   {

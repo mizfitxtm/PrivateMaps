@@ -10,4 +10,9 @@ namespace df
 // Private Maps: POI types (1- or 2-level prefixes) whose icons and labels the user has hidden.
 void SetHiddenPoiTypes(std::unordered_set<uint32_t> types);
 bool IsHiddenPoi(feature::TypesHolder const & types);
+void SetHouseNumbersHidden(bool hidden);
+// Navigation-only: hide every icon and place name except fuel, road features (signals, exits) and towns.
+void SetSimpleMap(bool simple);
+bool IsHiddenInSimpleMap(feature::TypesHolder const & types);
+bool AreHouseNumbersHidden();
 }  // namespace df

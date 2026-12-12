@@ -45,6 +45,11 @@ public class NavigationController implements TrafficManager.TrafficCallback, Nav
 
   private final ImageView mNextTurnImage;
   private final MaterialTextView mNextTurnDistance;
+  // Private Maps banner; null in the older landscape layouts.
+  @Nullable
+  private final MaterialTextView mManeuver;
+  @Nullable
+  private final View mTurnTile;
   private final MaterialTextView mCircleExit;
 
   private final View mNextNextTurnFrame;
@@ -96,6 +101,8 @@ public class NavigationController implements TrafficManager.TrafficCallback, Nav
     mNextTurnImage = turnFrame.findViewById(R.id.turn);
     mNextTurnDistance = turnFrame.findViewById(R.id.distance);
     mCircleExit = turnFrame.findViewById(R.id.circle_exit);
+    mManeuver = turnFrame.findViewById(R.id.maneuver);
+    mTurnTile = turnFrame.findViewById(R.id.pm_turn_tile);
 
     addWindowsInsets(topFrame);
 
@@ -133,8 +140,40 @@ public class NavigationController implements TrafficManager.TrafficCallback, Nav
     });
   }
 
+  /// "TURN_SLIGHT_LEFT" -> "Slight left"; car and walking turns share these names.
+  @NonNull
+  private String maneuverText(@NonNull String turn)
+  {
+    final int res = switch (turn)
+    {
+      case "TURN_RIGHT" -> R.string.pm_turn_right;
+      case "TURN_LEFT" -> R.string.pm_turn_left;
+      case "TURN_SLIGHT_RIGHT" -> R.string.pm_turn_slight_right;
+      case "TURN_SLIGHT_LEFT" -> R.string.pm_turn_slight_left;
+      case "TURN_SHARP_RIGHT" -> R.string.pm_turn_sharp_right;
+      case "TURN_SHARP_LEFT" -> R.string.pm_turn_sharp_left;
+      case "U_TURN_LEFT", "U_TURN_RIGHT" -> R.string.pm_turn_u;
+      case "ENTER_ROUND_ABOUT", "STAY_ON_ROUND_ABOUT" -> R.string.pm_turn_roundabout;
+      case "LEAVE_ROUND_ABOUT" -> R.string.pm_turn_leave_roundabout;
+      case "EXIT_HIGHWAY_TO_RIGHT" -> R.string.pm_turn_exit_right;
+      case "EXIT_HIGHWAY_TO_LEFT" -> R.string.pm_turn_exit_left;
+      case "REACHED_YOUR_DESTINATION" -> R.string.pm_turn_arrive;
+      default -> R.string.pm_turn_straight;
+    };
+    return mFrame.getContext().getString(res);
+  }
+
+  private void updateBanner(@NonNull String turn)
+  {
+    if (mManeuver != null)
+      mManeuver.setText(maneuverText(turn));
+    if (mTurnTile != null)
+      mTurnTile.setBackgroundTintList(android.content.res.ColorStateList.valueOf(TrailColor.argb(mFrame.getContext())));
+  }
+
   private void updateVehicle(@NonNull RoutingInfo info)
   {
+    updateBanner(info.carDirection.name());
     mNextTurnDistance.setText(Utils.formatDistance(mFrame.getContext(), info.distToTurn));
     info.carDirection.setTurnDrawable(mNextTurnImage);
 
@@ -154,6 +193,7 @@ public class NavigationController implements TrafficManager.TrafficCallback, Nav
 
   private void updatePedestrian(@NonNull RoutingInfo info)
   {
+    updateBanner(info.pedestrianTurnDirection.name());
     mNextTurnDistance.setText(Utils.formatDistance(mFrame.getContext(), info.distToTurn));
 
     info.pedestrianTurnDirection.setTurnDrawable(mNextTurnImage);
@@ -193,7 +233,9 @@ public class NavigationController implements TrafficManager.TrafficCallback, Nav
       mNextStreet.setText(instruction);
     int margin = dimen(mFrame.getContext(), R.dimen.nav_frame_padding);
     final boolean hasLanes = UiUtils.isVisible(mLanesView);
-    if (hasStreet || hasLanes)
+    if (mManeuver != null)
+      margin += mFrame.findViewById(R.id.nav_next_turn_container).getHeight(); // street sits inside the card
+    else if (hasStreet || hasLanes)
       margin += mStreetFrame.getHeight();
     if (hasLanes)
     {

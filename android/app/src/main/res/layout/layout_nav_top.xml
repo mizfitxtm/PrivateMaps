@@ -13,102 +13,100 @@
     android:id="@+id/statutbar"
     android:layout_height="1dp"
     app:layout_constraintTop_toTopOf="parent" />
+  <!-- Private Maps: one dark card, instruction + distance left, coloured turn tile right. -->
   <LinearLayout
-    android:id="@+id/street_frame"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:layout_marginStart="@dimen/nav_street_left"
-    android:layout_marginEnd="@dimen/margin_quarter"
-    android:elevation="@dimen/nav_elevation"
-    app:layout_constraintTop_toBottomOf="@+id/statutbar"
-    android:clickable="true"
-    android:background="@drawable/bg_nav_street">
-    <RelativeLayout
-      android:layout_width="match_parent"
-      android:layout_height="match_parent">
-      <com.google.android.material.textview.MaterialTextView
-        android:id="@+id/street"
-        style="@style/MwmWidget.TextView.NavStreet"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:maxLines="2"
-        android:ellipsize="end"
-        android:padding="@dimen/margin_half"
-        android:autoSizeTextType="uniform"
-        android:autoSizeMinTextSize="19sp"
-        android:autoSizeMaxTextSize="24sp"
-        android:minHeight="60dp"
-        android:layout_gravity="center_vertical"
-        android:gravity="center"
-        android:textColor="@android:color/white"
-        tools:text="Sample street name.\nLong looooooooong!!!!"/>
-    </RelativeLayout>
-  </LinearLayout>
-
-  <RelativeLayout
     android:id="@+id/nav_next_turn_container"
-    android:layout_width="wrap_content"
+    android:layout_width="0dp"
     android:layout_height="wrap_content"
-    app:layout_constraintEnd_toStartOf="@+id/street_frame"
-    app:layout_constraintStart_toStartOf="parent"
-    app:layout_constraintTop_toBottomOf="@+id/statutbar"
     android:layout_marginStart="@dimen/margin_half"
+    android:layout_marginEnd="@dimen/margin_half"
+    android:orientation="vertical"
     android:clickable="true"
-    android:elevation="@dimen/nav_elevation">
+    android:elevation="@dimen/nav_elevation"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintEnd_toEndOf="parent"
+    app:layout_constraintTop_toBottomOf="@+id/statutbar">
     <LinearLayout
       android:id="@+id/nav_next_turn_frame"
-      android:layout_width="@dimen/nav_next_turn_frame"
+      android:layout_width="match_parent"
       android:layout_height="wrap_content"
-      android:layout_marginBottom="@dimen/margin_half"
-      android:layout_marginEnd="@dimen/margin_half"
-      android:orientation="vertical"
-      android:background="?navNextTurnFrame"
-      android:elevation="@dimen/nav_elevation">
-      <FrameLayout
-        android:layout_width="wrap_content"
+      android:background="@drawable/bg_pm_nav_card"
+      android:elevation="@dimen/nav_elevation"
+      android:gravity="center_vertical"
+      android:orientation="horizontal"
+      android:padding="12dp">
+      <LinearLayout
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/nav_next_turn_top"
-        android:layout_marginBottom="@dimen/nav_next_turn_space"
-        android:layout_gravity="center_horizontal">
+        android:layout_weight="1"
+        android:orientation="vertical">
+        <com.google.android.material.textview.MaterialTextView
+          android:id="@+id/maneuver"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:fontFamily="@font/roboto_condensed_medium"
+          android:maxLines="1"
+          android:ellipsize="end"
+          android:textColor="@android:color/white"
+          android:textSize="26sp"
+          android:textStyle="bold"
+          tools:text="Turn Left"/>
+        <com.google.android.material.textview.MaterialTextView
+          android:id="@+id/distance"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:textColor="@android:color/white"
+          android:textSize="20sp"
+          tools:text="10 ft"/>
+        <LinearLayout
+          android:id="@+id/street_frame"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content">
+          <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <com.google.android.material.textview.MaterialTextView
+              android:id="@+id/street"
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:maxLines="1"
+              android:ellipsize="end"
+              android:textColor="#B8C0D8"
+              android:textSize="15sp"
+              tools:text="onto Castro Street"/>
+          </RelativeLayout>
+        </LinearLayout>
+      </LinearLayout>
+      <FrameLayout
+        android:id="@+id/pm_turn_tile"
+        android:layout_width="68dp"
+        android:layout_height="68dp"
+        android:layout_marginStart="12dp"
+        android:background="@drawable/bg_pm_turn_tile">
         <app.organicmaps.widget.ArrowView
           android:id="@+id/turn"
           android:theme="?navigationTheme"
-          android:layout_width="@dimen/nav_next_turn_sign"
-          android:layout_height="@dimen/nav_next_turn_sign"
-          app:tint="@android:color/white"
-          tools:background="#400000FF"/>
-
+          android:layout_width="46dp"
+          android:layout_height="46dp"
+          android:layout_gravity="center"
+          app:tint="#14121F"/>
         <com.google.android.material.textview.MaterialTextView
           android:id="@+id/circle_exit"
           style="@style/MwmWidget.TextView.NavNextTurn.Exit"
           android:layout_width="wrap_content"
           android:layout_height="wrap_content"
           android:layout_gravity="center"
-          android:textColor="@android:color/white"
+          android:textColor="#14121F"
           tools:text="9"/>
       </FrameLayout>
-
-      <com.google.android.material.textview.MaterialTextView
-        android:id="@+id/distance"
-        style="@style/MwmWidget.TextView.NavNextTurn"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="@dimen/nav_next_turn_bottom"
-        android:layout_gravity="center_horizontal"
-        android:gravity="center_horizontal"
-        android:textColor="@android:color/white"
-        tools:text="9999 ft"/>
     </LinearLayout>
 
     <FrameLayout
       android:id="@+id/nav_next_next_turn_frame"
-      android:layout_width="wrap_content"
+      android:layout_width="68dp"
       android:layout_height="@dimen/nav_next_next_turn_frame"
-      android:layout_marginBottom="@dimen/margin_base"
-      android:layout_below="@id/nav_next_turn_frame"
-      android:layout_alignStart="@id/nav_next_turn_frame"
-      android:layout_alignEnd="@id/nav_next_turn_frame"
-      android:background="?navNextNextTurnFrame"
+      android:layout_gravity="end"
+      android:background="@drawable/bg_pm_nav_card"
       android:elevation="@dimen/nav_elevation"
       android:visibility="invisible"
       tools:visibility="visible">
@@ -117,10 +115,10 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
-        app:tint="?iconTint"
+        app:tint="@android:color/white"
         tools:src="@drawable/ic_then_left_sharp"/>
     </FrameLayout>
-  </RelativeLayout>
+  </LinearLayout>
 
   <app.organicmaps.widget.LanesView
       android:id="@+id/lanes"
@@ -131,8 +129,8 @@
       android:padding="@dimen/margin_half"
       android:visibility="gone"
       app:layout_constraintEnd_toEndOf="parent"
-      app:layout_constraintStart_toEndOf="@id/nav_next_turn_container"
-      app:layout_constraintTop_toBottomOf="@id/street_frame"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintTop_toBottomOf="@id/nav_next_turn_container"
       app:lanesActiveLaneTintColor="?navLaneArrowActiveColor"
       app:lanesInactiveLaneTintColor="?navLaneArrowInactiveColor"
       app:lanesBackgroundColor="?navLanesBackgroundColor"
@@ -146,8 +144,7 @@
       android:layout_width="60dp"
       android:layout_height="60dp"
       android:layout_margin="@dimen/margin_half"
-      app:layout_constraintEnd_toEndOf="@id/nav_next_turn_container"
-      app:layout_constraintStart_toStartOf="@id/nav_next_turn_container"
+      app:layout_constraintStart_toStartOf="parent"
       app:layout_constraintTop_toBottomOf="@id/nav_next_turn_container"/>
 
   <app.organicmaps.widget.SpeedLimitView
@@ -156,8 +153,8 @@
     android:layout_width="50dp"
     android:layout_height="50dp"
     android:layout_margin="@dimen/margin_half"
-    app:layout_constraintEnd_toEndOf="@id/nav_next_turn_container"
-    app:layout_constraintStart_toStartOf="@id/nav_next_turn_container"
+    app:layout_constraintStart_toStartOf="@id/nav_current_speed"
+    app:layout_constraintEnd_toEndOf="@id/nav_current_speed"
     app:layout_constraintTop_toBottomOf="@id/nav_current_speed"
     android:translationY="-23dp"
     android:translationX="-23dp"

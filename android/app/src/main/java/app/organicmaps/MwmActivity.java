@@ -765,15 +765,32 @@ public class MwmActivity extends BaseMwmFragmentActivity
 
   private static void applyRailHiding(@NonNull android.view.ViewGroup rail, @NonNull java.util.Set<String> hidden)
   {
-    final java.util.List<String> types = new java.util.ArrayList<>();
     for (int i = 0; i < rail.getChildCount() && i < RAIL_TYPES.length; i++)
-    {
-      final boolean off = hidden.contains(String.valueOf(i));
-      rail.getChildAt(i).setAlpha(off ? 0.3f : 1f);
-      if (off)
+      rail.getChildAt(i).setAlpha(hidden.contains(String.valueOf(i)) ? 0.3f : 1f);
+    refreshMapFilters(rail.getContext());
+  }
+
+  /// What the map hides: tiles switched off, house numbers unless enabled, and while navigating
+  /// every icon but fuel and road signs unless "show places while navigating" is on.
+  public static void refreshMapFilters(@NonNull android.content.Context context)
+  {
+    refreshMapFilters(context, RoutingController.get().isNavigating());
+  }
+
+  public static void refreshMapFilters(@NonNull android.content.Context context, boolean navigating)
+  {
+    final android.content.SharedPreferences prefs =
+        androidx.preference.PreferenceManager.getDefaultSharedPreferences(context);
+    final java.util.Set<String> hidden = prefs.getStringSet(PREF_HIDDEN_RAIL, java.util.Set.of());
+    final boolean simpleNav = navigating
+                              && !prefs.getBoolean(context.getString(R.string.pref_pm_nav_places), false);
+    final java.util.List<String> types = new java.util.ArrayList<>();
+    for (int i = 0; i < RAIL_TYPES.length; i++)
+      if (hidden.contains(String.valueOf(i)))
         types.addAll(java.util.Arrays.asList(RAIL_TYPES[i]));
-    }
-    Framework.nativeSetHiddenPoiTypes(types.toArray(new String[0]));
+    Framework.nativeSetHiddenPoiTypes(types.toArray(new String[0]),
+                                      !prefs.getBoolean(context.getString(R.string.pref_pm_house_numbers), false),
+                                      simpleNav);
   }
 
   public void onCategoryRailClick(@NonNull View v)
@@ -853,7 +870,7 @@ public class MwmActivity extends BaseMwmFragmentActivity
       @Override
       public void drawIcon(FloatingActionButton imageView)
       {
-        imageView.setImageResource(R.drawable.ic_logo_monochrome);
+        imageView.setImageResource(R.drawable.ic_question_mark);
       }
 
       @Override
@@ -1271,6 +1288,8 @@ public class MwmActivity extends BaseMwmFragmentActivity
   protected void onResume()
   {
     super.onResume();
+    app.organicmaps.routing.TrailColor.apply(this);
+    refreshMapFilters(this);
     ThemeSwitcher.INSTANCE.restart(mMapController.isRenderingActive());
     refreshSearchToolbar();
     setFullscreen(isFullscreen());
@@ -1749,6 +1768,7 @@ public class MwmActivity extends BaseMwmFragmentActivity
     // TODO:
     // mPlacePage.refreshViews();
     mNavigationController.show(show);
+    refreshMapFilters(this);
     if (mOnmapDownloader != null)
       mOnmapDownloader.updateState(false);
   }
@@ -2661,7 +2681,7 @@ public class MwmActivity extends BaseMwmFragmentActivity
                                         this::onShareLocationOptionSelected));
 
       if (!BUTTON_HELP_CODE.equals(activeLeftButton))
-        items.add(new MenuBottomSheetItem(R.string.about_help, R.drawable.ic_logo_monochrome, this::showHelp));
+        items.add(new MenuBottomSheetItem(R.string.about_help, R.drawable.ic_question_mark, this::showHelp));
 
       return items;
     }

@@ -1087,6 +1087,31 @@
   <string name="bookmark_icon">Icon</string>
   <string name="pm_visited">Visited</string>
     <string name="pm_call">Call</string>
+    <string name="pm_turn_right">Turn Right</string>
+    <string name="pm_turn_left">Turn Left</string>
+    <string name="pm_turn_slight_right">Slight Right</string>
+    <string name="pm_turn_slight_left">Slight Left</string>
+    <string name="pm_turn_sharp_right">Sharp Right</string>
+    <string name="pm_turn_sharp_left">Sharp Left</string>
+    <string name="pm_turn_u">Make a U-Turn</string>
+    <string name="pm_turn_roundabout">Enter Roundabout</string>
+    <string name="pm_turn_leave_roundabout">Exit Roundabout</string>
+    <string name="pm_turn_exit_right">Exit Right</string>
+    <string name="pm_turn_exit_left">Exit Left</string>
+    <string name="pm_turn_arrive">Arrive</string>
+    <string name="pm_turn_straight">Continue Straight</string>
+    <string name="pm_trail_color">Trail colour</string>
+    <string name="pm_toggle_3d">Switch between 2D and 3D</string>
+    <string name="pm_house_numbers">Show house numbers on the map</string>
+    <string name="pm_nav_places">Show places while navigating</string>
+    <string-array name="pm_trail_color_names">
+        <item>Pink</item>
+        <item>Teal</item>
+        <item>Purple</item>
+        <item>Orange</item>
+        <item>Blue</item>
+        <item>Yellow</item>
+    </string-array>
     <string name="pm_website">Website</string>
     <string name="pm_turn_list">Show turn list button in directions</string>
   <!-- Private Maps business listings; the base URL serves "<State name>.db" files. -->

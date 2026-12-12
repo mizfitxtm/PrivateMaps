@@ -1,4 +1,8 @@
 #include "drape_frontend/color_constants.hpp"
+
+#include <atomic>
+#include <map>
+#include <memory>
 #include "drape_frontend/apply_feature_functors.hpp"
 
 #include "platform/platform.hpp"
@@ -123,8 +127,23 @@ bool IsTransitColor(ColorConstant const & constant)
   return constant.starts_with(kTransitColorPrefix);
 }
 
+namespace
+{
+// Written on the UI thread, read every frame by the render thread.
+std::shared_ptr<std::map<std::string, dp::Color> const> g_overrides =
+    std::make_shared<std::map<std::string, dp::Color> const>();
+}  // namespace
+
+void SetColorOverrides(std::map<std::string, dp::Color> overrides)
+{
+  std::atomic_store(&g_overrides, std::make_shared<std::map<std::string, dp::Color> const>(std::move(overrides)));
+}
+
 dp::Color GetColorConstant(ColorConstant const & constant)
 {
+  auto const overrides = std::atomic_load(&g_overrides);
+  if (auto const it = overrides->find(constant); it != overrides->end())
+    return it->second;
   if (IsTransitColor(constant))
     return TransitColors().GetColor(constant);
   uint32_t const color = drule::rules().GetColor(constant);

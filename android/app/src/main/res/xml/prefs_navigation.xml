@@ -28,6 +28,26 @@
     android:widgetLayout="@layout/preference_switch"
     app:icon="@drawable/ic_three_d_rotation"
     app:singleLineTitle="false" />
+  <ListPreference
+    android:key="@string/pref_pm_trail_color"
+    android:defaultValue="FF2E88"
+    android:entries="@array/pm_trail_color_names"
+    android:entryValues="@array/pm_trail_color_values"
+    android:summary="%s"
+    android:title="@string/pm_trail_color"
+    app:singleLineTitle="false" />
+  <SwitchPreferenceCompat
+    android:key="@string/pref_pm_house_numbers"
+    android:defaultValue="false"
+    android:title="@string/pm_house_numbers"
+    android:widgetLayout="@layout/preference_switch"
+    app:singleLineTitle="false" />
+  <SwitchPreferenceCompat
+    android:key="@string/pref_pm_nav_places"
+    android:defaultValue="false"
+    android:title="@string/pm_nav_places"
+    android:widgetLayout="@layout/preference_switch"
+    app:singleLineTitle="false" />
   <SwitchPreferenceCompat
     android:key="@string/pref_pm_turn_list"
     android:defaultValue="false"

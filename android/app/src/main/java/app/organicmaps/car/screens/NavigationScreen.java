@@ -138,6 +138,8 @@ public class NavigationScreen extends BaseMapScreen implements RoutingController
     super.onCreate(owner);
     mRoutingController.attach(this);
     ThemeUtils.update(getCarContext());
+    app.organicmaps.routing.TrailColor.apply(getCarContext());
+    app.organicmaps.MwmActivity.refreshMapFilters(getCarContext(), true);
     mNavigationManager.setNavigationManagerCallback(this);
     mNavigationManager.navigationStarted();
 
@@ -167,6 +169,7 @@ public class NavigationScreen extends BaseMapScreen implements RoutingController
     mNavigationManager.navigationEnded();
     mNavigationManager.clearNavigationManagerCallback();
     getSurfaceRenderer().hideSpeedLimit();
+    app.organicmaps.MwmActivity.refreshMapFilters(getCarContext(), false);
   }
 
   @NonNull

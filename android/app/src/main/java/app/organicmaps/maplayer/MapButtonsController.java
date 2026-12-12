@@ -147,6 +147,23 @@ public class MapButtonsController extends Fragment
     mFrame.findViewById(R.id.nav_zoom_out)
         .setOnClickListener((v) -> mMapButtonClickListener.onMapButtonClick(MapButtons.zoomOut));
     final View myPosition = mFrame.findViewById(R.id.my_position);
+    final android.widget.TextView toggle3d = mFrame.findViewById(R.id.pm_toggle_3d);
+    if (toggle3d != null)
+    {
+      // Shows the mode a tap switches to; saved like the Settings 3D switch.
+      final Runnable label3d = () -> {
+        final Framework.Params3dMode mode = new Framework.Params3dMode();
+        Framework.nativeGet3dMode(mode);
+        toggle3d.setText(mode.enabled ? "2D" : "3D");
+      };
+      label3d.run();
+      toggle3d.setOnClickListener(v -> {
+        final Framework.Params3dMode mode = new Framework.Params3dMode();
+        Framework.nativeGet3dMode(mode);
+        Framework.nativeSet3dMode(!mode.enabled, mode.buildings);
+        label3d.run();
+      });
+    }
     mNavMyPosition =
         new MyPositionButton(myPosition, (v) -> mMapButtonClickListener.onMapButtonClick(MapButtons.myPosition));
 
