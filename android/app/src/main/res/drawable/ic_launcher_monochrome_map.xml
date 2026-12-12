@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Private Maps: one-colour glyph for themed (black and white) icons; the system tints it -->
+<!-- Private Maps: themed (black and white) icon. One colour only, so shades come from transparency. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
   android:width="108dp" android:height="108dp"
   android:viewportWidth="108" android:viewportHeight="108">
-  <group android:pivotX="54" android:pivotY="54" android:scaleX="0.78" android:scaleY="0.78" android:translateX="-4" android:translateY="2">
-    <path android:strokeColor="#FFFFFF" android:strokeWidth="6" android:strokeLineCap="round" android:pathData="M52,56.4 L72,42.7"/>
-    <path android:fillColor="#FFFFFF" android:fillType="evenOdd" android:pathData="M78.00,38.60 m-8.00,0 a8.00,8.00 0 1,0 16.00,0 a8.00,8.00 0 1,0 -16.00,0 M78.00,38.60 m-4.00,0 a4.00,4.00 0 1,0 8.00,0 a4.00,4.00 0 1,0 -8.00,0"/>
-    <path android:fillColor="#FFFFFF" android:fillType="evenOdd" android:pathData="M40.00,64.60 m-17.00,0 a17.00,17.00 0 1,0 34.00,0 a17.00,17.00 0 1,0 -34.00,0 M47.88,59.29 L37.56,74.93 L36.77,66.78 L29.51,62.99 Z"/>
-  </group>
+  <path android:fillColor="#FFFFFF" android:fillAlpha="0.22" android:pathData="M66,0 L108,0 L108,44 C90,46 74,32 66,0 Z M0,70 C18,68 32,82 36,108 L0,108 Z M76,80 L108,66 L108,108 L88,108 Z"/>
+  <path android:strokeColor="#FFFFFF" android:strokeAlpha="0.4" android:strokeWidth="8" android:pathData="M-6,36 C30,42 62,54 114,88"/>
+  <path android:strokeColor="#FFFFFF" android:strokeAlpha="0.4" android:strokeWidth="13" android:pathData="M-6,96 L114,14"/>
+  <path android:strokeColor="#FFFFFF" android:strokeWidth="5" android:strokeLineCap="round" android:pathData="M40,64.6 L78,38.6"/>
+  <path android:fillColor="#FFFFFF" android:fillType="evenOdd" android:pathData="M78,38.6 m-6.5,0 a6.5,6.5 0 1,0 13,0 a6.5,6.5 0 1,0 -13,0 M78,38.6 m-5,0 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0 M78,38.6 m-3.5,0 a3.5,3.5 0 1,0 7,0 a3.5,3.5 0 1,0 -7,0"/>
+  <path android:fillColor="#FFFFFF" android:fillType="evenOdd" android:pathData="M40,64.6 m-16,0 a16,16 0 1,0 32,0 a16,16 0 1,0 -32,0 M40,64.6 m-14,0 a14,14 0 1,0 28,0 a14,14 0 1,0 -28,0 M40,64.6 m-12.5,0 a12.5,12.5 0 1,0 25,0 a12.5,12.5 0 1,0 -25,0 M47.05,59.85 L37.83,73.90 L37.10,66.56 L30.56,63.13 Z"/>
 </vector>
