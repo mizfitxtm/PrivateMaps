@@ -121,7 +121,7 @@
       android:layout_height="52dp"
       android:layout_marginTop="@dimen/margin_half"
       android:gravity="start|center_vertical"
-      android:text="@string/bookmarks"
+      android:text="@string/bookmarks_and_tracks"
       android:textAllCaps="false"
       android:textColor="?android:textColorPrimary"
       android:textSize="17sp"

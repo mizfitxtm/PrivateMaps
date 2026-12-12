@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:app="http://schemas.android.com/apk/res-auto"
+  android:layout_width="match_parent"
+  android:layout_height="wrap_content"
+  android:minHeight="@dimen/height_item_multiline"
+  android:background="@drawable/bg_clickable_card"
+  android:gravity="center_vertical"
+  android:orientation="horizontal"
+  android:paddingStart="@dimen/margin_base">
+
+  <ImageView
+    android:id="@+id/pm_place_icon"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginEnd="@dimen/margin_base"
+    android:importantForAccessibility="no" />
+
+  <LinearLayout
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_weight="1"
+    android:orientation="vertical"
+    android:paddingTop="@dimen/margin_half"
+    android:paddingBottom="@dimen/margin_half">
+
+    <TextView
+      android:id="@+id/pm_place_name"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:maxLines="2"
+      android:textAppearance="@style/MwmTextAppearance.Body1" />
+
+    <TextView
+      android:id="@+id/pm_place_address"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:maxLines="2"
+      android:textAppearance="@style/MwmTextAppearance.Body3" />
+  </LinearLayout>
+
+  <ImageView
+    android:id="@+id/pm_place_drag"
+    android:layout_width="48dp"
+    android:layout_height="48dp"
+    android:layout_marginEnd="@dimen/margin_quarter"
+    android:contentDescription="@string/pm_reorder"
+    android:scaleType="center"
+    app:srcCompat="@drawable/ic_drag_handle"
+    app:tint="?iconTint" />
+</LinearLayout>

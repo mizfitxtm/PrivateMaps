@@ -430,6 +430,13 @@
     </activity>
 
     <activity
+        android:name="app.organicmaps.bookmarks.SavedPlacesActivity"
+        android:theme="@style/MwmTheme.WindowBg"
+        android:configChanges="orientation|screenLayout|screenSize"
+        android:screenOrientation="fullUser"
+        android:parentActivityName="app.organicmaps.MwmActivity" />
+
+    <activity
         android:name="app.organicmaps.bookmarks.BookmarkCategoriesActivity"
         android:theme="@style/MwmTheme.WindowBg"
         android:configChanges="orientation|screenLayout|screenSize"

@@ -1104,6 +1104,9 @@
     <string name="pm_toggle_3d">Switch between 2D and 3D</string>
     <string name="pm_house_numbers">Show house numbers on the map</string>
     <string name="pm_street_names">Show street names</string>
+    <string name="pm_lists">Lists</string>
+    <string name="pm_reorder">Drag to reorder</string>
+    <string name="pm_places_empty">No saved places yet. Open any place and tap Save to add it here.</string>
     <string name="pm_nav_places">Show places while navigating</string>
     <string-array name="pm_trail_color_names">
         <item>Pink</item>

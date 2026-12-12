@@ -39,7 +39,7 @@ public class BookmarkCategoriesActivity extends BaseToolbarActivity
   @Override
   protected int getToolbarTitle()
   {
-    return R.string.bookmarks_and_tracks;
+    return R.string.pm_lists;  // Private Maps: the flat Favorites screen comes first
   }
 
   @Override
