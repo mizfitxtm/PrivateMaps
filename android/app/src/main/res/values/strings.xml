@@ -1087,7 +1087,7 @@
   <string name="bookmark_icon">Icon</string>
   <string name="pm_visited">Visited</string>
   <!-- Private Maps business listings; the base URL serves "<State name>.db" files. -->
-  <string name="pm_places_base_url" translatable="false">http://127.0.0.1:8765/</string>
+  <string name="pm_places_base_url" translatable="false">https://github.com/mizfitxtm/privatemaps-places/releases/latest/download/</string>
   <string name="pm_places_downloading">Downloading %1$s business listings…</string>
   <string name="pm_places_ready">%1$s business listings ready</string>
   <string name="pm_places_failed">Could not download %1$s business listings</string>

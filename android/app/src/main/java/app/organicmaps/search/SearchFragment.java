@@ -581,7 +581,6 @@ public class SearchFragment extends BaseMwmFragment implements SearchListener, C
     final double lat = hasPos ? mLastPosition.lat : center[0];
     final double lon = hasPos ? mLastPosition.lon : center[1];
     final android.content.Context app = requireContext().getApplicationContext();
-    PrivatePlaces.ensure(app, lat, lon);
     PrivatePlaces.EXECUTOR.execute(() -> {
       final List<SearchResult> found = PrivatePlaces.search(app, query, lat, lon, hasPos);
       UiThread.run(() -> {

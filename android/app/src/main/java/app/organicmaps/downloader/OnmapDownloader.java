@@ -90,6 +90,8 @@ public class OnmapDownloader implements MwmActivity.LeftAnimationTrackListener
         {
           mCurrentCountry = (TextUtils.isEmpty(countryId) ? null : CountryItem.fill(countryId));
           updateState(true);
+          // Private Maps: entering a US state also fetches its business listings once.
+          app.organicmaps.search.PrivatePlaces.onRegionChanged(mActivity, countryId);
         }
       };
 

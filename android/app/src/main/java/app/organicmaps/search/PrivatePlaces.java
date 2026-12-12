@@ -3,7 +3,6 @@ package app.organicmaps.search;
 import android.content.Context;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
-import android.net.Uri;
 import android.os.Handler;
 import android.os.Looper;
 import android.widget.Toast;
@@ -37,35 +36,51 @@ public final class PrivatePlaces
 
   private PrivatePlaces() {}
 
-  /// "US_New York_East" -> "New York"; null outside the US.
+  // One download at a time, in the order regions were entered.
+  private static final ExecutorService DOWNLOADS = Executors.newSingleThreadExecutor();
+
+  /// Map region id "US_New York_East" -> "New York"; null outside the US.
+  @Nullable
+  static String stateOf(@Nullable String countryId)
+  {
+    if (countryId == null || !countryId.startsWith("US_"))
+      return null;
+    final String rest = countryId.substring(3);
+    final int cut = rest.indexOf('_');
+    return cut < 0 ? rest : rest.substring(0, cut);
+  }
+
   @Nullable
   static String stateAt(double lat, double lon)
   {
-    final String id = MapManager.nativeFindCountry(lat, lon);
-    if (id == null || !id.startsWith("US_"))
-      return null;
-    final String rest = id.substring(3);
-    final int cut = rest.indexOf('_');
-    return cut < 0 ? rest : rest.substring(0, cut);
+    return stateOf(MapManager.nativeFindCountry(lat, lon));
+  }
+
+  /// Release asset and local file share one name; GitHub turns spaces into dots, so use underscores.
+  @NonNull
+  private static String fileName(@NonNull String state)
+  {
+    return state.replace(' ', '_') + ".db";
   }
 
   @NonNull
   private static File fileFor(@NonNull Context context, @NonNull String state)
   {
-    return new File(new File(context.getFilesDir(), "places"), state + ".db");
+    return new File(new File(context.getFilesDir(), "places"), fileName(state));
   }
 
-  /// Downloads the state's listings in the background if they are not on the device yet.
-  public static void ensure(@NonNull Context context, double lat, double lon)
+  /// Called when the map's current region changes (same signal as the map download prompt).
+  /// Queues that state's listings if they are not on the device yet.
+  public static void onRegionChanged(@NonNull Context context, @Nullable String countryId)
   {
     final Context app = context.getApplicationContext();
-    final String state = stateAt(lat, lon);
+    final String state = stateOf(countryId);
     if (state == null || fileFor(app, state).exists() || !sDownloading.add(state))
       return;
-    toast(app, app.getString(R.string.pm_places_downloading, state));
-    new Thread(() -> {
+    DOWNLOADS.execute(() -> {
       try
       {
+        toast(app, app.getString(R.string.pm_places_downloading, state));
         download(app, state);
         toast(app, app.getString(R.string.pm_places_ready, state));
       }
@@ -77,7 +92,7 @@ public final class PrivatePlaces
       {
         sDownloading.remove(state);
       }
-    }, "PrivatePlaces").start();
+    });
   }
 
   @WorkerThread
@@ -87,7 +102,7 @@ public final class PrivatePlaces
     final File part = new File(out.getPath() + ".part");
     //noinspection ResultOfMethodCallIgnored
     out.getParentFile().mkdirs();
-    final URL url = new URL(context.getString(R.string.pm_places_base_url) + Uri.encode(state) + ".db");
+    final URL url = new URL(context.getString(R.string.pm_places_base_url) + fileName(state));
     final HttpURLConnection conn = (HttpURLConnection) url.openConnection();
     try (InputStream in = conn.getInputStream(); FileOutputStream os = new FileOutputStream(part))
     {
