@@ -1238,7 +1238,8 @@ JNIEXPORT void JNICALL Java_app_organicmaps_sdk_Framework_nativeSetRouteColor(JN
 JNIEXPORT void JNICALL Java_app_organicmaps_sdk_Framework_nativeSetHiddenPoiTypes(JNIEnv * env, jclass,
                                                                                    jobjectArray typePrefixes,
                                                                                    jboolean hideHouseNumbers,
-                                                                                   jboolean simpleMap)
+                                                                                   jboolean simpleMap,
+                                                                                   jboolean hideStreetNames)
 {
   std::vector<std::string> prefixes;
   for (jsize i = 0, n = env->GetArrayLength(typePrefixes); i < n; ++i)
@@ -1246,7 +1247,7 @@ JNIEXPORT void JNICALL Java_app_organicmaps_sdk_Framework_nativeSetHiddenPoiType
     jni::TScopedLocalRef s(env, env->GetObjectArrayElement(typePrefixes, i));
     prefixes.push_back(jni::ToNativeString(env, static_cast<jstring>(s.get())));
   }
-  frm()->SetHiddenPoiTypes(prefixes, hideHouseNumbers, simpleMap);
+  frm()->SetHiddenPoiTypes(prefixes, hideHouseNumbers, simpleMap, hideStreetNames);
 }
 
 JNIEXPORT void JNICALL Java_app_organicmaps_sdk_Framework_nativeSetPrivateSearchMarks(JNIEnv * env, jclass,

@@ -13,6 +13,11 @@ bool IsHiddenPoi(feature::TypesHolder const & types);
 void SetHouseNumbersHidden(bool hidden);
 // Navigation-only: hide every icon and place name except fuel, road features (signals, exits) and towns.
 void SetSimpleMap(bool simple);
+void SetStreetNamesHidden(bool hidden);
+bool AreStreetNamesHidden();
+bool IsStreet(feature::TypesHolder const & types);
+bool IsSimpleMap();
+std::unordered_set<uint32_t> GetHiddenPoiTypes();
 bool IsHiddenInSimpleMap(feature::TypesHolder const & types);
 bool AreHouseNumbersHidden();
 }  // namespace df

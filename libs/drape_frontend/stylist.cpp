@@ -112,6 +112,19 @@ void Stylist::ProcessKey(FeatureType & f, drule::Key const & key)
   if (!dRule)
     return;
 
+  // Private Maps: rules are reloaded on the UI thread during a style switch (day/night, driving), so a tile
+  // read in flight can get a key from the old style. Skip it; the style switch re-reads every tile anyway.
+  bool const matches = (key.m_type == drule::symbol && dRule->GetSymbol()) ||
+                       (key.m_type == drule::caption && dRule->GetCaption()) ||
+                       (key.m_type == drule::pathtext && dRule->GetPathtext()) ||
+                       (key.m_type == drule::shield && dRule->GetShield()) ||
+                       (key.m_type == drule::line && dRule->GetLine()) ||
+                       (key.m_type == drule::area && dRule->GetArea()) ||
+                       (key.m_type != drule::symbol && key.m_type != drule::caption && key.m_type != drule::pathtext &&
+                        key.m_type != drule::shield && key.m_type != drule::line && key.m_type != drule::area);
+  if (!matches)
+    return;
+
 #ifdef DEBUG
   using feature::GeomType;
   auto const geomType = f.GetGeomType();

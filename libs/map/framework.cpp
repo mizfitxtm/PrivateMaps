@@ -1550,15 +1550,12 @@ void Framework::SetRouteColor(uint32_t rgb)
       overrides.emplace(name, color);
     overrides.emplace("RouteOutline", outline);
   }
-  df::SetColorOverrides(std::move(overrides));
-  if (m_drapeEngine)
-    m_drapeEngine->InvalidateRect(mercator::Bounds::FullRect());
+  df::SetColorOverrides(std::move(overrides));  // the route is recoloured every frame, no redraw needed
 }
 
-void Framework::SetHiddenPoiTypes(std::vector<std::string> const & typePrefixes, bool hideHouseNumbers, bool simpleMap)
+void Framework::SetHiddenPoiTypes(std::vector<std::string> const & typePrefixes, bool hideHouseNumbers, bool simpleMap,
+                                  bool hideStreetNames)
 {
-  df::SetHouseNumbersHidden(hideHouseNumbers);
-  df::SetSimpleMap(simpleMap);
   std::unordered_set<uint32_t> types;
   for (auto const & prefix : typePrefixes)
   {
@@ -1568,6 +1565,13 @@ void Framework::SetHiddenPoiTypes(std::vector<std::string> const & typePrefixes,
     if (uint32_t const t = classif().GetTypeByPathSafe(path); t != Classificator::INVALID_TYPE)
       types.insert(t);
   }
+  // Redraw only on a real change: a redraw that lands in a style switch widens a reload race.
+  if (hideHouseNumbers == df::AreHouseNumbersHidden() && simpleMap == df::IsSimpleMap() &&
+      hideStreetNames == df::AreStreetNamesHidden() && types == df::GetHiddenPoiTypes())
+    return;
+  df::SetHouseNumbersHidden(hideHouseNumbers);
+  df::SetStreetNamesHidden(hideStreetNames);
+  df::SetSimpleMap(simpleMap);
   df::SetHiddenPoiTypes(std::move(types));
   // Re-read visible tiles; a full style reload trips a debug assert in transit labels.
   if (m_drapeEngine)

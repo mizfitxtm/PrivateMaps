@@ -790,7 +790,8 @@ public class MwmActivity extends BaseMwmFragmentActivity
         types.addAll(java.util.Arrays.asList(RAIL_TYPES[i]));
     Framework.nativeSetHiddenPoiTypes(types.toArray(new String[0]),
                                       !prefs.getBoolean(context.getString(R.string.pref_pm_house_numbers), false),
-                                      simpleNav);
+                                      simpleNav,
+                                      !prefs.getBoolean(context.getString(R.string.pref_pm_street_names), true));
   }
 
   public void onCategoryRailClick(@NonNull View v)

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Private Maps: US-style speed limit plate, black border on white. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+  <solid android:color="#FFFFFFFF"/>
+  <stroke android:width="3dp" android:color="#FF111111"/>
+  <corners android:radius="9dp"/>
+</shape>

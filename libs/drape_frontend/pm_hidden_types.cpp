@@ -43,6 +43,40 @@ void SetSimpleMap(bool simple)
   g_simpleMap = simple;
 }
 
+namespace
+{
+std::atomic<bool> g_hideStreetNames{false};
+}  // namespace
+
+void SetStreetNamesHidden(bool hidden)
+{
+  g_hideStreetNames = hidden;
+}
+
+bool AreStreetNamesHidden()
+{
+  return g_hideStreetNames;
+}
+
+bool IsStreet(feature::TypesHolder const & types)
+{
+  static uint32_t const kHighway = classif().GetTypeByPath({"highway"});
+  for (uint32_t t : types)
+    if (ftype::Trunc(t, 1) == kHighway)
+      return true;
+  return false;
+}
+
+bool IsSimpleMap()
+{
+  return g_simpleMap;
+}
+
+std::unordered_set<uint32_t> GetHiddenPoiTypes()
+{
+  return *std::atomic_load(&g_hidden);
+}
+
 bool IsHiddenInSimpleMap(feature::TypesHolder const & types)
 {
   if (!g_simpleMap)

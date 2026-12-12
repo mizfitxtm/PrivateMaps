@@ -324,11 +324,8 @@ std::string GetTtsText::GetSpeedCameraNotification() const
 
 std::string GetTtsText::GetLocale() const
 {
-  if (m_getCurLang == nullptr)
-  {
-    ASSERT(false, ());
+  if (m_getCurLang == nullptr)  // no TTS voice on this device
     return {};
-  }
   return m_getCurLang->GetLocale();
 }
 
@@ -343,11 +340,9 @@ std::string GetTtsText::GetTextById(std::string const & textId) const
 {
   ASSERT(!textId.empty(), ());
 
+  // Private Maps: no voice language is normal on devices without a TTS voice; stay silent instead of asserting.
   if (m_getCurLang == nullptr)
-  {
-    ASSERT(false, ());
     return {};
-  }
   return (*m_getCurLang)(textId);
 }
 

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- Private Maps: same as values/themes.xml, plus the system splash showing our marks on navy, no tile. -->
+  <style name="MwmTheme.Splash">
+    <item name="android:windowBackground">@color/bg_primary</item>
+    <item name="android:textColorPrimary">@color/white_primary</item>
+    <item name="android:navigationBarColor">@color/bg_primary</item>
+    <item name="android:statusBarColor">@color/bg_primary</item>
+    <item name="android:windowSplashScreenBackground">@color/bg_primary</item>
+    <item name="android:windowSplashScreenAnimatedIcon">@drawable/pm_splash_logo</item>
+  </style>
+</resources>

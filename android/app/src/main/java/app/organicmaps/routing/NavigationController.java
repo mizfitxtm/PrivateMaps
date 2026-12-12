@@ -48,6 +48,12 @@ public class NavigationController implements TrafficManager.TrafficCallback, Nav
   // Private Maps banner; null in the older landscape layouts.
   @Nullable
   private final MaterialTextView mManeuver;
+  // Private Maps speed card; null in the older landscape layouts.
+  @Nullable
+  private final View mSpeedCard;
+  private final android.widget.TextView mSpeedCardLimit;
+  private final android.widget.TextView mSpeedCardValue;
+  private final android.widget.TextView mSpeedCardUnit;
   @Nullable
   private final View mTurnTile;
   private final MaterialTextView mCircleExit;
@@ -115,9 +121,14 @@ public class NavigationController implements TrafficManager.TrafficCallback, Nav
     mLanesView = topFrame.findViewById(R.id.lanes);
 
     mSpeedLimit = topFrame.findViewById(R.id.nav_speed_limit);
+    mSpeedCard = topFrame.findViewById(R.id.pm_speed_card);
+    mSpeedCardLimit = topFrame.findViewById(R.id.pm_speed_limit);
+    mSpeedCardValue = topFrame.findViewById(R.id.pm_speed_value);
+    mSpeedCardUnit = topFrame.findViewById(R.id.pm_speed_unit);
     mCurrentSpeed = topFrame.findViewById(R.id.nav_current_speed);
 
-    UiUtils.showIf(mSpeedLimitEnabled, mSpeedLimit);
+    if (mSpeedCard == null)
+      UiUtils.showIf(mSpeedLimitEnabled, mSpeedLimit);
     View mTopbar = topFrame.findViewById(R.id.statutbar);
     ViewCompat.setOnApplyWindowInsetsListener(mTopbar, (v, windowInsets) -> {
       UiUtils.setViewNavigationTopInsetsMargin(v, windowInsets);
@@ -341,9 +352,32 @@ public class NavigationController implements TrafficManager.TrafficCallback, Nav
     RoutingController.get().cancel();
   }
 
+  /// Text colour for the current speed: dark at or under the limit, orange over it, red at 5+ over.
+  static int speedColor(int speed, int limit)
+  {
+    if (limit <= 0 || speed <= limit)
+      return 0xFF111111;
+    return speed >= limit + 5 ? 0xFFE0245E : 0xFFE08A1E;
+  }
+
   private void updateSpeedWidgets(@NonNull final RoutingInfo info)
   {
     final Location location = MwmApplication.from(mFrame.getContext()).getLocationHelper().getSavedLocation();
+    if (mSpeedCard != null)
+    {
+      // Read each update so the Settings switch applies mid-drive.
+      UiUtils.showIf(mSharedPreferences.getBoolean(mFrame.getContext().getString(R.string.pref_speedlimit), true),
+                     mSpeedCard);
+      final int limit = StringUtils.nativeFormatSpeed(info.speedLimitMps);
+      final int speed = location == null ? -1 : StringUtils.nativeFormatSpeed(location.getSpeed());
+      // Unknown limit: hide the plate, keep the speed.
+      UiUtils.showIf(info.speedLimitMps > 0, mSpeedCardLimit);
+      mSpeedCardLimit.setText(String.valueOf(limit));
+      mSpeedCardValue.setText(speed < 0 ? "--" : String.valueOf(speed));
+      mSpeedCardValue.setTextColor(speedColor(speed, info.speedLimitMps > 0 ? limit : 0));
+      mSpeedCardUnit.setText(StringUtils.nativeGetLocalizedSpeedUnits());
+      return;
+    }
     if (location == null)
     {
       mSpeedLimit.setSpeedLimit(-1, false);

@@ -435,6 +435,8 @@ void RuleDrawer::operator()(FeatureType & f)
     s.m_symbolRule = nullptr, s.m_captionRule = nullptr;
   if (AreHouseNumbersHidden())
     s.m_houseNumberRule = nullptr;
+  if (s.m_pathtextRule && AreStreetNamesHidden() && IsStreet(types))
+    s.m_pathtextRule = nullptr;
 
   // No drawing rules.
   if (!s.m_symbolRule && !s.m_captionRule && !s.m_houseNumberRule && s.m_lineRules.empty() && !s.m_areaRule &&

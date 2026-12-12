@@ -138,8 +138,57 @@
       app:lanesEditModeLanesCount="5"
       tools:visibility="visible" />
 
+  <!-- Private Maps: speed card, limit sign + current speed (orange when over, red at 5+ over). -->
+  <LinearLayout
+      android:id="@+id/pm_speed_card"
+      android:layout_width="wrap_content"
+      android:layout_height="wrap_content"
+      android:layout_margin="@dimen/margin_half"
+      android:background="@drawable/bg_pm_speed_card"
+      android:elevation="@dimen/nav_elevation"
+      android:gravity="center_vertical"
+      android:orientation="horizontal"
+      android:padding="10dp"
+      app:layout_constraintStart_toStartOf="parent"
+      app:layout_constraintTop_toBottomOf="@id/nav_next_turn_container">
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/pm_speed_limit"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:layout_marginEnd="12dp"
+        android:background="@drawable/bg_pm_speed_limit"
+        android:gravity="center"
+        android:textColor="#111111"
+        android:textSize="26sp"
+        android:textStyle="bold"
+        tools:text="45"/>
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical">
+      <com.google.android.material.textview.MaterialTextView
+          android:id="@+id/pm_speed_value"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:includeFontPadding="false"
+          android:textColor="#111111"
+          android:textSize="30sp"
+          android:textStyle="bold"
+          tools:text="46"/>
+      <com.google.android.material.textview.MaterialTextView
+          android:id="@+id/pm_speed_unit"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:textColor="#111111"
+          android:textSize="13sp"
+          tools:text="mph"/>
+    </LinearLayout>
+  </LinearLayout>
+
   <app.organicmaps.widget.CurrentSpeedView
       android:id="@+id/nav_current_speed"
+      android:visibility="gone"
       style="@style/MwmWidget.CurrentSpeed"
       android:layout_width="60dp"
       android:layout_height="60dp"
@@ -149,6 +198,7 @@
 
   <app.organicmaps.widget.SpeedLimitView
     android:id="@+id/nav_speed_limit"
+    android:visibility="gone"
     style="@style/MwmWidget.SpeedLimit"
     android:layout_width="50dp"
     android:layout_height="50dp"

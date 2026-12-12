@@ -1030,7 +1030,7 @@
     <string name="pref_alt_map_lang_handling_local_only">Prefer and only use where native</string>
     <string name="location_privacy_info">Apps receive location data from your OS location service, which may share your location with Google and/or your device vendor. Use a privacy-preserving Android OS to avoid this.</string>
     <string name="location_privacy">Location Privacy</string>
-    <string name="pref_speedlimit_title">Show speed limits</string>
+    <string name="pref_speedlimit_title">Show speed and speed limit</string>
     <string name="rooms">%s rooms</string>
     <!-- NavMenu: Route state strings -->
     <string name="invalid_route">Invalid route</string>
@@ -1103,6 +1103,7 @@
     <string name="pm_trail_color">Trail colour</string>
     <string name="pm_toggle_3d">Switch between 2D and 3D</string>
     <string name="pm_house_numbers">Show house numbers on the map</string>
+    <string name="pm_street_names">Show street names</string>
     <string name="pm_nav_places">Show places while navigating</string>
     <string-array name="pm_trail_color_names">
         <item>Pink</item>

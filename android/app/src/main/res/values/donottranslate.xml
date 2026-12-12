@@ -33,6 +33,7 @@
   <string name="pref_pm_turn_list" translatable="false">PmTurnList</string>
   <string name="pref_pm_trail_color" translatable="false">PmTrailColor</string>
   <string name="pref_pm_house_numbers" translatable="false">PmHouseNumbers</string>
+  <string name="pref_pm_street_names" translatable="false">PmStreetNames</string>
   <string name="pref_pm_nav_places" translatable="false">PmNavPlaces</string>
   <string-array name="pm_trail_color_values" translatable="false">
     <item>FF2E88</item>
