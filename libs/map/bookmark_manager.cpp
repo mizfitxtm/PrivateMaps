@@ -988,39 +988,6 @@ void BookmarkManager::SetTrackSelectionMark(kml::TrackId trackId, m2::PointD con
   trackSelectionMark->SetIsVisible(isVisible);
 }
 
-void BookmarkManager::ShowSelectionTrail(m2::PointD const & from, m2::PointD const & to)
-{
-  CHECK_THREAD_CHECKER(m_threadChecker, ());
-  auto session = GetEditSession();
-  HideSelectionTrail();
-
-  kml::TrackData data;
-  data.m_geometry.m_lines.push_back({geometry::PointWithAltitude(from, 0), geometry::PointWithAltitude(to, 0)});
-  data.m_geometry.m_timestamps.emplace_back();
-  kml::TrackLayer layer;
-  layer.m_lineWidth = 4.0;
-  layer.m_color.m_rgba = 0xFF2E88FF;
-  data.m_layers.push_back(layer);
-
-  // Lives in the debug-marks layer so it is drawn but never written to a saved list.
-  auto * track = CreateTrack(std::move(data));
-  m_selectionTrailId = track->GetId();
-  track->Attach(UserMark::Type::DEBUG_MARK);
-  GetGroup(UserMark::Type::DEBUG_MARK)->AttachTrack(m_selectionTrailId);
-}
-
-void BookmarkManager::HideSelectionTrail()
-{
-  CHECK_THREAD_CHECKER(m_threadChecker, ());
-  if (m_selectionTrailId == kml::kInvalidTrackId)
-    return;
-  auto session = GetEditSession();
-  GetGroup(UserMark::Type::DEBUG_MARK)->DetachTrack(m_selectionTrailId);
-  m_tracks.at(m_selectionTrailId)->Detach();  // not GetTrackForEdit: that queues an update for a deleted line
-  DeleteTrack(m_selectionTrailId);
-  m_selectionTrailId = kml::kInvalidTrackId;
-}
-
 void BookmarkManager::DeleteTrackSelectionMark(kml::TrackId trackId)
 {
   if (trackId == m_selectedTrackId)

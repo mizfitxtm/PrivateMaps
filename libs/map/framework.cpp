@@ -228,11 +228,6 @@ void Framework::OnLocationUpdate(GpsInfo const & info)
     /// State changed (Started OR Stopped) -> Refresh 3D Buildings
     Refresh3dMode();
   }
-
-  // Private Maps: keep the pink trail starting at my current position while a place is open.
-  if (m_currentPlacePageInfo && !m_currentPlacePageInfo->IsMyPosition() && !isRoutingActive)
-    GetBookmarkManager().ShowSelectionTrail(mercator::FromLatLon(rInfo.m_latitude, rInfo.m_longitude),
-                                            m_currentPlacePageInfo->GetMercator());
 }
 
 void Framework::OnCompassUpdate(CompassInfo const & info)
@@ -2171,11 +2166,6 @@ void Framework::ActivateMapSelection()
   if (m_onPlacePageOpen)
     m_onPlacePageOpen();
 
-  auto const myPos = GetCurrentPosition();
-  if (myPos && !m_currentPlacePageInfo->IsMyPosition() && !m_routingManager.IsRoutingActive())
-    bm.ShowSelectionTrail(*myPos, m_currentPlacePageInfo->GetMercator());
-  else
-    bm.HideSelectionTrail();
 }
 
 void Framework::DeactivateMapSelection()
@@ -2190,7 +2180,6 @@ void Framework::DeactivateMapSelection()
     auto & bm = GetBookmarkManager();
     bm.OnTrackDeselected();
     bm.ResetRecentlyDeletedBookmark();
-    bm.HideSelectionTrail();
 
     m_currentPlacePageInfo = {};
 
