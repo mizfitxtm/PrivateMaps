@@ -764,6 +764,39 @@ JNIEXPORT void JNICALL Java_app_organicmaps_sdk_bookmarks_data_BookmarkManager_n
   g_framework->ReplaceBookmark(static_cast<kml::MarkId>(bmk), bmData);
 }
 
+// Private Maps: "visited" flag kept in bookmark properties so it is saved with the list.
+static std::string_view constexpr kVisitedProperty = "pm_visited";
+
+JNIEXPORT jboolean JNICALL Java_app_organicmaps_sdk_bookmarks_data_BookmarkManager_nativeIsBookmarkVisited(JNIEnv *,
+                                                                                                          jclass,
+                                                                                                          jlong bmk)
+{
+  auto const & props = getBookmark(bmk)->GetData().m_properties;
+  return props.find(std::string(kVisitedProperty)) != props.end();
+}
+
+JNIEXPORT void JNICALL Java_app_organicmaps_sdk_bookmarks_data_BookmarkManager_nativeSetBookmarkVisited(
+    JNIEnv *, jclass, jlong bmk, jboolean visited)
+{
+  kml::BookmarkData bmData(getBookmark(bmk)->GetData());
+  if (visited)
+    bmData.m_properties[std::string(kVisitedProperty)] = "1";
+  else
+    bmData.m_properties.erase(std::string(kVisitedProperty));
+  g_framework->ReplaceBookmark(static_cast<kml::MarkId>(bmk), bmData);
+}
+
+JNIEXPORT jint JNICALL Java_app_organicmaps_sdk_bookmarks_data_BookmarkManager_nativeGetVisitedCount(JNIEnv *, jclass,
+                                                                                                    jlong catId)
+{
+  auto const & bm = frm()->GetBookmarkManager();
+  jint count = 0;
+  for (auto const markId : bm.GetUserMarkIds(static_cast<kml::MarkGroupId>(catId)))
+    if (bm.GetBookmark(markId)->GetData().m_properties.count(std::string(kVisitedProperty)))
+      ++count;
+  return count;
+}
+
 constexpr static uint8_t ExtractByte(uint32_t number, uint8_t byteIdx)
 {
   return (number >> (8 * byteIdx)) & 0xFF;

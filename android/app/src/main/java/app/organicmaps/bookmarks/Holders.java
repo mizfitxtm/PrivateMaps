@@ -190,7 +190,11 @@ public class Holders
       }
 
       if (bookmarksCount > 0)
-        return getQuantified(resources, R.plurals.bookmarks_places, bookmarksCount);
+      {
+        final int visited = BookmarkManager.INSTANCE.getVisitedCount(mEntity.getId());
+        return getQuantified(resources, R.plurals.bookmarks_places, bookmarksCount) + " · "
+            + resources.getString(R.string.pm_visited_progress, visited, bookmarksCount);
+      }
 
       return getQuantified(resources, R.plurals.tracks, tracksCount);
     }

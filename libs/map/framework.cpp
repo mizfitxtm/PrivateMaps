@@ -2107,6 +2107,13 @@ void Framework::ActivateMapSelection()
   // ASSERT(m_onPlacePageOpen, ());
   if (m_onPlacePageOpen)
     m_onPlacePageOpen();
+
+  // shortcut: trail starts where I was when the place opened; it does not follow me.
+  auto const myPos = GetCurrentPosition();
+  if (myPos && !m_currentPlacePageInfo->IsMyPosition() && !m_routingManager.IsRoutingActive())
+    bm.ShowSelectionTrail(*myPos, m_currentPlacePageInfo->GetMercator());
+  else
+    bm.HideSelectionTrail();
 }
 
 void Framework::DeactivateMapSelection()
@@ -2121,6 +2128,7 @@ void Framework::DeactivateMapSelection()
     auto & bm = GetBookmarkManager();
     bm.OnTrackDeselected();
     bm.ResetRecentlyDeletedBookmark();
+    bm.HideSelectionTrail();
 
     m_currentPlacePageInfo = {};
 

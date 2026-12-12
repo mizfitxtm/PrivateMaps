@@ -461,6 +461,10 @@ public:
   void OnTrackSelected(kml::TrackId trackId);
   void OnTrackDeselected();
 
+  // Private Maps: pink line from my position to the selected place; never saved.
+  void ShowSelectionTrail(m2::PointD const & from, m2::PointD const & to);
+  void HideSelectionTrail();
+
   kml::GroupIdCollection GetChildrenCategories(kml::MarkGroupId parentCategoryId) const;
   kml::GroupIdCollection GetChildrenCollections(kml::MarkGroupId parentCategoryId) const;
 
@@ -808,6 +812,7 @@ private:
 
   kml::MarkId m_trackInfoMarkId = kml::kInvalidMarkId;
   kml::TrackId m_selectedTrackId = kml::kInvalidTrackId;
+  kml::TrackId m_selectionTrailId = kml::kInvalidTrackId;
   m2::PointF m_maxBookmarkSymbolSize;
 
   std::unique_ptr<Bookmark> m_recentlyDeletedBookmark;

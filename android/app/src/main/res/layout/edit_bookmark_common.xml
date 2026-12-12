@@ -85,13 +85,22 @@
       android:padding="@dimen/margin_half"
       tools:src="@drawable/ic_bookmark_none" />
   </RelativeLayout>
+  <com.google.android.material.checkbox.MaterialCheckBox
+    android:id="@+id/cb__visited"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="@dimen/margin_half"
+    android:layout_below="@id/rl__bookmark_set"
+    android:text="@string/pm_visited"
+    android:visibility="gone" />
+
   <com.google.android.material.textfield.TextInputLayout
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginTop="@dimen/margin_base"
     android:layout_marginEnd="@dimen/margin_half"
     android:layout_marginStart="@dimen/margin_half"
-    android:layout_below="@id/rl__bookmark_set"
+    android:layout_below="@id/cb__visited"
     android:hint="@string/placepage_personal_notes_hint"
     android:textColorHint="?android:textColorSecondary">
 

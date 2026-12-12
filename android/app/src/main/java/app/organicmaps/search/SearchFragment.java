@@ -26,6 +26,7 @@ import app.organicmaps.R;
 import app.organicmaps.base.BaseMwmFragment;
 import app.organicmaps.downloader.CountrySuggestFragment;
 import app.organicmaps.sdk.Framework;
+import app.organicmaps.sdk.util.concurrency.UiThread;
 import app.organicmaps.sdk.bookmarks.data.FeatureId;
 import app.organicmaps.sdk.bookmarks.data.MapObject;
 import app.organicmaps.sdk.downloader.MapManager;
@@ -168,6 +169,11 @@ public class SearchFragment extends BaseMwmFragment implements SearchListener, C
   };
 
   private final LastPosition mLastPosition = new LastPosition();
+  // Private Maps: engine results plus offline business listings appended after them.
+  @NonNull
+  private SearchResult[] mNativeResults = new SearchResult[0];
+  @NonNull
+  private List<SearchResult> mPrivateResults = new ArrayList<>();
   private boolean mSearchRunning;
   private String mInitialQuery;
   @Nullable
@@ -447,6 +453,14 @@ public class SearchFragment extends BaseMwmFragment implements SearchListener, C
           MapObject.createMapObject(FeatureId.EMPTY, MapObject.SEARCH, title, subtitle, result.lat, result.lon);
       RoutingController.get().onPoiSelected(point);
     }
+    else if (resultIndex >= mNativeResults.length)
+    {
+      // Offline business listing: show it as a named point on the map.
+      final String uri = "geo:" + result.lat + "," + result.lon + "?q=" + result.lat + "," + result.lon + "("
+                       + android.net.Uri.encode(result.name) + ")";
+      if (Framework.nativeParseAndSetApiUrl(uri) == app.organicmaps.sdk.api.RequestType.MAP)
+        app.organicmaps.sdk.Map.executeMapApiRequest();
+    }
     else
     {
       SearchEngine.INSTANCE.showResult(resultIndex);
@@ -517,6 +531,7 @@ public class SearchFragment extends BaseMwmFragment implements SearchListener, C
       throw new RuntimeException("User requested jcrash");
 
     mLastQueryTimestamp = System.nanoTime();
+    runPrivateSearch(query, mLastQueryTimestamp);
     if (isTabletSearch())
     {
       SearchEngine.INSTANCE.searchInteractive(requireContext(), query, isCategory(), mLastQueryTimestamp,
@@ -558,11 +573,46 @@ public class SearchFragment extends BaseMwmFragment implements SearchListener, C
     mToolbarController.setQuery(category, true);
   }
 
+  private void runPrivateSearch(@NonNull String query, long timestamp)
+  {
+    mPrivateResults = new ArrayList<>();
+    final double[] center = Framework.nativeGetScreenRectCenter();
+    final boolean hasPos = mLastPosition.valid;
+    final double lat = hasPos ? mLastPosition.lat : center[0];
+    final double lon = hasPos ? mLastPosition.lon : center[1];
+    final android.content.Context app = requireContext().getApplicationContext();
+    PrivatePlaces.ensure(app, lat, lon);
+    PrivatePlaces.EXECUTOR.execute(() -> {
+      final List<SearchResult> found = PrivatePlaces.search(app, query, lat, lon, hasPos);
+      UiThread.run(() -> {
+        if (!isAdded() || timestamp != mLastQueryTimestamp)
+          return;
+        mPrivateResults = found;
+        if (mToolbarController.hasQuery())
+          refreshSearchResults(mNativeResults);
+      });
+    });
+  }
+
+  @NonNull
+  private SearchResult[] mergeResults(@NonNull SearchResult[] nativeResults)
+  {
+    final java.util.Set<String> names = new java.util.HashSet<>();
+    for (SearchResult r : nativeResults)
+      names.add(r.name.toLowerCase());
+    final List<SearchResult> all = new ArrayList<>(Arrays.asList(nativeResults));
+    for (SearchResult r : mPrivateResults)
+      if (names.add(r.name.toLowerCase()))
+        all.add(r);
+    return all.toArray(new SearchResult[0]);
+  }
+
   private void refreshSearchResults(@NonNull SearchResult[] results)
   {
+    mNativeResults = results;
     mSearchRunning = true;
     updateFrames();
-    mSearchAdapter.refreshData(results);
+    mSearchAdapter.refreshData(mergeResults(results));
     mToolbarController.showProgress(true);
   }
 

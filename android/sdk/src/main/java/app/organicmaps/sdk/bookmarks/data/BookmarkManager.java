@@ -679,6 +679,28 @@ public enum BookmarkManager {
     nativeSetBookmarkParams(bookmarkId, name, color, iconType, descr);
   }
 
+  // Private Maps: "visited" flag on saved places, stored in the bookmark's properties.
+  public boolean isBookmarkVisited(long bookmarkId)
+  {
+    return nativeIsBookmarkVisited(bookmarkId);
+  }
+
+  public void setBookmarkVisited(long bookmarkId, boolean visited)
+  {
+    nativeSetBookmarkVisited(bookmarkId, visited);
+  }
+
+  public int getVisitedCount(long categoryId)
+  {
+    return nativeGetVisitedCount(categoryId);
+  }
+
+  private static native boolean nativeIsBookmarkVisited(long bookmarkId);
+
+  private static native void nativeSetBookmarkVisited(long bookmarkId, boolean visited);
+
+  private static native int nativeGetVisitedCount(long categoryId);
+
   public void setTrackParams(@IntRange(from = 0) long trackId, @NonNull String name, int color, @NonNull String descr)
   {
     nativeSetTrackParams(trackId, name, color, descr);

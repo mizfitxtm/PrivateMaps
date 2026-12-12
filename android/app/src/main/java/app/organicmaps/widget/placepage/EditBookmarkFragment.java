@@ -168,6 +168,10 @@ public class EditBookmarkFragment extends DialogFragment implements View.OnClick
     case TYPE_BOOKMARK ->
     {
       mBookmark = BookmarkManager.INSTANCE.getBookmarkInfo(id);
+      final com.google.android.material.checkbox.MaterialCheckBox visited = view.findViewById(R.id.cb__visited);
+      visited.setVisibility(View.VISIBLE);
+      visited.setChecked(BookmarkManager.INSTANCE.isBookmarkVisited(id));
+      visited.setOnCheckedChangeListener((b, checked) -> BookmarkManager.INSTANCE.setBookmarkVisited(id, checked));
       mIcon = Utils.getParcelable(savedInstanceState, STATE_ICON, Icon.class);
       if (mIcon == null && mBookmark != null)
         mIcon = mBookmark.getIcon();

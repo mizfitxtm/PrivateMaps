@@ -1398,6 +1398,8 @@ public class MwmActivity extends BaseMwmFragmentActivity
   {
     // This will open the place page
     mPlacePageViewModel.setMapObject((MapObject) data);
+    // Private Maps: selecting a place fetches that state's business listings once.
+    app.organicmaps.search.PrivatePlaces.ensure(this, ((MapObject) data).getLat(), ((MapObject) data).getLon());
   }
 
   @Override
