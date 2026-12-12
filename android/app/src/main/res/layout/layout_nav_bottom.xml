@@ -24,6 +24,7 @@
     <app.organicmaps.widget.RouteProgressBar
       android:id="@+id/navigation_progress"
       style="@style/Widget.Material3.LinearProgressIndicator"
+      android:visibility="gone"
       android:layout_width="match_parent"
       android:layout_height="wrap_content"
       android:layout_marginEnd="@dimen/margin_half"

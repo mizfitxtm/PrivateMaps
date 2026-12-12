@@ -468,8 +468,7 @@ public class NavMenu
     UiUtils.show(mDistanceViewContainer);
     updateDistance(displayInfo.first);
 
-    // Show & update route progress bar.
-    UiUtils.show(mRouteProgress);
+    // Private Maps: progress bar stays hidden (layout sets gone); still updated so nothing else changes.
     mRouteProgress.update(mRoutingInfo.completionPercent, mRoutingInfo.indexOfNextStop, mShowInfoToFinalDestination,
                           mIntermediateStopsProgress);
 
@@ -486,8 +485,6 @@ public class NavMenu
     // Hide distance info.
     UiUtils.hide(mDistanceViewContainer);
 
-    // Hide route progress bar.
-    UiUtils.invisible(mRouteProgress);
 
     // Hide intermediate stop/final destination dots switch.
     UiUtils.hide(mDotsSwitch);
