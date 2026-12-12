@@ -1,6 +1,15 @@
 package app.organicmaps.search;
 
+import android.Manifest;
+import android.annotation.SuppressLint;
 import android.content.Context;
+import android.content.pm.PackageManager;
+import android.os.Build;
+import androidx.core.app.NotificationCompat;
+import androidx.core.app.NotificationManagerCompat;
+import androidx.core.content.ContextCompat;
+import app.organicmaps.downloader.DownloaderNotifier;
+import app.organicmaps.sdk.util.NetworkPolicy;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.os.Handler;
@@ -75,12 +84,16 @@ public final class PrivatePlaces
   {
     final Context app = context.getApplicationContext();
     final String state = stateOf(countryId);
-    if (state == null || fileFor(app, state).exists() || !sDownloading.add(state))
+    if (state == null || fileFor(app, state).exists())
+      return;
+    // Same rule as map downloads: Wi-Fi, or mobile data if allowed in settings. Retried on the next region change.
+    if (!NetworkPolicy.getCurrentNetworkUsageStatus())
+      return;
+    if (!sDownloading.add(state))
       return;
     DOWNLOADS.execute(() -> {
       try
       {
-        toast(app, app.getString(R.string.pm_places_downloading, state));
         download(app, state);
         toast(app, app.getString(R.string.pm_places_ready, state));
       }
@@ -91,8 +104,28 @@ public final class PrivatePlaces
       finally
       {
         sDownloading.remove(state);
+        NotificationManagerCompat.from(app).cancel(NOTIFICATION_ID);
       }
     });
+  }
+
+  private static final int NOTIFICATION_ID = 4271;
+
+  @SuppressLint("MissingPermission")
+  private static void notifyProgress(@NonNull Context context, @NonNull String state, int percent)
+  {
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+        && ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS)
+               != PackageManager.PERMISSION_GRANTED)
+      return;
+    NotificationManagerCompat.from(context).notify(
+        NOTIFICATION_ID, new NotificationCompat.Builder(context, DownloaderNotifier.CHANNEL_ID)
+                             .setSmallIcon(R.drawable.ic_logo_small)
+                             .setContentTitle(context.getString(R.string.pm_places_downloading, state))
+                             .setProgress(100, percent, percent < 0)
+                             .setOnlyAlertOnce(true)
+                             .setOngoing(true)
+                             .build());
   }
 
   @WorkerThread
@@ -108,9 +141,22 @@ public final class PrivatePlaces
     {
       if (conn.getResponseCode() != HttpURLConnection.HTTP_OK)
         throw new IllegalStateException("HTTP " + conn.getResponseCode());
+      final long total = conn.getContentLengthLong();
+      notifyProgress(context, state, -1);
       final byte[] buf = new byte[64 * 1024];
+      long done = 0;
+      int shown = -1;
       for (int n; (n = in.read(buf)) > 0;)
+      {
         os.write(buf, 0, n);
+        done += n;
+        final int percent = total > 0 ? (int) (done * 100 / total) : -1;
+        if (percent != shown)
+        {
+          shown = percent;
+          notifyProgress(context, state, percent);
+        }
+      }
     }
     finally
     {

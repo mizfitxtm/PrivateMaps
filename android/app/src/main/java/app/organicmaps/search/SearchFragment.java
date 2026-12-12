@@ -576,6 +576,7 @@ public class SearchFragment extends BaseMwmFragment implements SearchListener, C
   private void runPrivateSearch(@NonNull String query, long timestamp)
   {
     mPrivateResults = new ArrayList<>();
+    Framework.nativeSetPrivateSearchMarks(new double[0], new double[0], new String[0]);
     final double[] center = Framework.nativeGetScreenRectCenter();
     final boolean hasPos = mLastPosition.valid;
     final double lat = hasPos ? mLastPosition.lat : center[0];
@@ -587,6 +588,16 @@ public class SearchFragment extends BaseMwmFragment implements SearchListener, C
         if (!isAdded() || timestamp != mLastQueryTimestamp)
           return;
         mPrivateResults = found;
+        final double[] lats = new double[found.size()];
+        final double[] lons = new double[found.size()];
+        final String[] names = new String[found.size()];
+        for (int i = 0; i < found.size(); i++)
+        {
+          lats[i] = found.get(i).lat;
+          lons[i] = found.get(i).lon;
+          names[i] = found.get(i).name;
+        }
+        Framework.nativeSetPrivateSearchMarks(lats, lons, names);
         if (mToolbarController.hasQuery())
           refreshSearchResults(mNativeResults);
       });

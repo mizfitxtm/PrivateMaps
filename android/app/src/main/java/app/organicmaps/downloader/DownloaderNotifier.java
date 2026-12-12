@@ -24,7 +24,7 @@ public class DownloaderNotifier
 {
   private static final String TAG = DownloaderNotifier.class.getSimpleName();
 
-  private static final String CHANNEL_ID = "downloader";
+  public static final String CHANNEL_ID = "downloader";
   public static final int NOTIFICATION_ID = 1;
 
   private final Context mContext;

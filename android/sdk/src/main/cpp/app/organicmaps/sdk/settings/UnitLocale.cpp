@@ -16,6 +16,7 @@ JNIEXPORT void JNICALL Java_app_organicmaps_sdk_settings_UnitLocale_setCurrentUn
 JNIEXPORT jint JNICALL Java_app_organicmaps_sdk_settings_UnitLocale_getCurrentUnits(JNIEnv * env, jobject thiz)
 {
   measurement_utils::Units u;
-  return static_cast<jint>(settings::Get(settings::kMeasurementUnits, u) ? u : measurement_utils::Units::Metric);
+  // -1 (UNITS_UNDEFINED) lets Java pick from the phone region on first launch; Metric here forced km on US phones.
+  return settings::Get(settings::kMeasurementUnits, u) ? static_cast<jint>(u) : -1;
 }
 }

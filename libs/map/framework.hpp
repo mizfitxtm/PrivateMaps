@@ -646,6 +646,15 @@ public:
   void FillSearchResultsMarks(bool clear, search::Results const & results);
   void FillSearchResultsMarks(SearchResultsIterT beg, SearchResultsIterT end, bool clear);
 
+  // Private Maps: offline business matches shown as search pins next to the engine's own.
+  void SetPrivateSearchMarks(std::vector<std::pair<m2::PointD, std::string>> && marks);
+
+private:
+  std::vector<std::pair<m2::PointD, std::string>> m_privateSearchMarks;
+  void AddPrivateSearchMarks(BookmarkManager::EditSession & editSession);
+
+public:
+
   /// Calculate distance and direction to POI for the given position.
   /// @param[in]  point             POI's position;
   /// @param[in]  lat, lon, north   Current position and heading from north;

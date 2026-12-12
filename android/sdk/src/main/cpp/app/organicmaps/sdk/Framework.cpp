@@ -1230,6 +1230,25 @@ JNIEXPORT void JNICALL Java_app_organicmaps_sdk_Framework_nativePokeSearchInView
   frm()->GetSearchAPI().PokeSearchInViewport();
 }
 
+JNIEXPORT void JNICALL Java_app_organicmaps_sdk_Framework_nativeSetPrivateSearchMarks(JNIEnv * env, jclass,
+                                                                                      jdoubleArray lats,
+                                                                                      jdoubleArray lons,
+                                                                                      jobjectArray names)
+{
+  jsize const n = env->GetArrayLength(lats);
+  std::vector<double> la(n), lo(n);
+  env->GetDoubleArrayRegion(lats, 0, n, la.data());
+  env->GetDoubleArrayRegion(lons, 0, n, lo.data());
+  std::vector<std::pair<m2::PointD, std::string>> marks;
+  marks.reserve(n);
+  for (jsize i = 0; i < n; ++i)
+  {
+    jni::TScopedLocalRef name(env, env->GetObjectArrayElement(names, i));
+    marks.emplace_back(mercator::FromLatLon(la[i], lo[i]), jni::ToNativeString(env, static_cast<jstring>(name.get())));
+  }
+  frm()->SetPrivateSearchMarks(std::move(marks));
+}
+
 JNIEXPORT jdoubleArray JNICALL Java_app_organicmaps_sdk_Framework_nativeGetScreenRectCenter(JNIEnv * env, jclass)
 {
   m2::PointD const center = frm()->GetViewportCenter();

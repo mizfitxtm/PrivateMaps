@@ -226,6 +226,11 @@ void Framework::OnLocationUpdate(GpsInfo const & info)
     /// State changed (Started OR Stopped) -> Refresh 3D Buildings
     Refresh3dMode();
   }
+
+  // Private Maps: keep the pink trail starting at my current position while a place is open.
+  if (m_currentPlacePageInfo && !m_currentPlacePageInfo->IsMyPosition() && !isRoutingActive)
+    GetBookmarkManager().ShowSelectionTrail(mercator::FromLatLon(rInfo.m_latitude, rInfo.m_longitude),
+                                            m_currentPlacePageInfo->GetMercator());
 }
 
 void Framework::OnCompassUpdate(CompassInfo const & info)
@@ -1521,6 +1526,21 @@ void Framework::FillSearchResultsMarks(SearchResultsIterT beg, SearchResultsIter
       mark->SetSelected(m_searchMarks.IsSelected(fID));
     }
   }
+  AddPrivateSearchMarks(editSession);
+}
+
+void Framework::AddPrivateSearchMarks(BookmarkManager::EditSession & editSession)
+{
+  for (auto const & [point, name] : m_privateSearchMarks)
+    editSession.CreateUserMark<SearchMarkPoint>(point)->SetMatchedName(name);
+}
+
+void Framework::SetPrivateSearchMarks(std::vector<std::pair<m2::PointD, std::string>> && marks)
+{
+  m_privateSearchMarks = std::move(marks);
+  // Added on top of whatever the engine has drawn; the next engine refresh re-adds them after clearing.
+  auto editSession = GetBookmarkManager().GetEditSession();
+  AddPrivateSearchMarks(editSession);
 }
 
 bool Framework::GetDistanceAndAzimut(m2::PointD const & point, double lat, double lon, double north,
@@ -2108,7 +2128,6 @@ void Framework::ActivateMapSelection()
   if (m_onPlacePageOpen)
     m_onPlacePageOpen();
 
-  // shortcut: trail starts where I was when the place opened; it does not follow me.
   auto const myPos = GetCurrentPosition();
   if (myPos && !m_currentPlacePageInfo->IsMyPosition() && !m_routingManager.IsRoutingActive())
     bm.ShowSelectionTrail(*myPos, m_currentPlacePageInfo->GetMercator());
@@ -3574,6 +3593,7 @@ void Framework::ShowViewportSearchResults(SearchResultsIterT begin, SearchResult
 void Framework::ClearViewportSearchResults()
 {
   m_searchMarks.ClearTrackedProperties();
+  m_privateSearchMarks.clear();
   GetBookmarkManager().GetEditSession().ClearGroup(UserMark::Type::SEARCH);
 }
 

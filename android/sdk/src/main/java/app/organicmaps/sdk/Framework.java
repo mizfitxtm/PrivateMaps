@@ -110,6 +110,9 @@ public class Framework
   @Size(2)
   public static native double[] nativeGetScreenRectCenter();
 
+  // Private Maps: offline business matches drawn as search pins.
+  public static native void nativeSetPrivateSearchMarks(double[] lats, double[] lons, String[] names);
+
   public static native DistanceAndAzimut nativeGetDistanceAndAzimuth(double dstMerX, double dstMerY, double srcLat,
                                                                      double srcLon, double north);
 
