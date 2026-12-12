@@ -950,7 +950,6 @@
     <string name="pref_openexternallinks_summary">Külső hivatkozások automatikus megnyitása a Private Mapsban</string>
     <string name="pref_aa_support_title">Android Auto</string>
     <string name="pref_aa_support_summary_yes">Az alkalmazás a Google Playből lett telepítve, így használhatja az autójában.</string>
-    <string name="pref_aa_support_summary_no">Az alkalmazás nem a Google Playből lett telepítve, így nem használhatja az autójában. Koppintson a beállításra, hogy több információt kapjon a GYIK oldalunkon.</string>
     <string name="editor_add_select_category_recent_subtitle">Legutóbb használt</string>
     <string name="capacity_disabled">Mozgássérült parkolóhelyek: %s</string>
     <string name="capacity_disabled_yes">Van kijelölt mozgássérült hely</string>

@@ -948,7 +948,6 @@
     <string name="editor_add_select_category_all_subtitle">Све категорије</string>
     <string name="pref_aa_support_title">Андроид Ауто</string>
     <string name="pref_aa_support_summary_yes">Апликација је инсталирана преко Google Play продавнице, можете је користити у аутомобилу.</string>
-    <string name="pref_aa_support_summary_no">Апликација није инсталирана преко Google Play продавнице, не можете је користити у аутомобилу. Додирните подешавања да бисте сазнали више детаља у нашим ЧПП.</string>
     <string name="editor_add_select_category_recent_subtitle">Недавно коришћено</string>
     <string name="sort_categories">Сортирање листи</string>
     <string name="by_recently_used">По последњем коришћењу</string>

@@ -972,7 +972,6 @@
     <string name="on_route">Rota üzerinde</string>
     <string name="route_needs_rebuild">Rota yeniden oluşturulması gerekiyor</string>
     <string name="pref_aa_support_summary_yes">Bu uygulama Google Play üzerinden yüklendi, aracınızda kullanabilirsiniz.</string>
-    <string name="pref_aa_support_summary_no">Uygulama Google Play\'den yüklenmemiştir; bu nedenle aracınızda kullanamazsınız. SSS bölümümüzde daha fazla bilgi almak için ayarlar simgesine tıklayın.</string>
     <string name="off_route">Rotadan saptınız</string>
     <string name="editor_add_select_category_recent_subtitle">Yakın Zamanda Kullanıldı</string>
     <string name="capacity_disabled_yes">Özel ayrılmış engelli yeri var</string>

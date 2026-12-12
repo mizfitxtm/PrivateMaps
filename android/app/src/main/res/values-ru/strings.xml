@@ -981,7 +981,6 @@
     <string name="pref_aa_support_title">Андроид Авто</string>
     <string name="pref_aa_support_summary_yes">Приложение установлено из Google Play и готово к использованию в автомобиле.</string>
     <string name="oh_unknown">Время работы неизвестно</string>
-    <string name="pref_aa_support_summary_no">Данное приложение установлено не из магазина Google Play и не может быть использовано в автомобиле. Нажмите на настройки для получения подробной информации в FAQ.</string>
     <string name="pref_enable_auto_reroute_title">Автоматическое перестроение маршрута</string>
     <string name="pref_enable_auto_reroute_description">Автоматически перестраивает маршрут, если вы отклонились от запланированного пути.</string>
     <string name="recalculate_route">Пересчитать</string>

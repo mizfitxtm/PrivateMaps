@@ -956,7 +956,6 @@
     <string name="pref_openexternallinks_summary">Öppna länkar från tredje parter automatiskt i Private Maps</string>
     <string name="pref_aa_support_title">Android Auto</string>
     <string name="pref_aa_support_summary_yes">Appen har installerats via Google Play, du kan använda den i din bil.</string>
-    <string name="pref_aa_support_summary_no">Appen har inte installerats via Google Play, du kan inte använda den i din bil. Tryck på inställningen för att se mera information på vår sida för vanliga frågor.</string>
     <string name="pref_enable_auto_reroute_title">Automatisk omberäkning av rutt</string>
     <string name="pref_enable_auto_reroute_description">När funktionen är aktiverad skapas en ny rutt automatiskt om du avviker från den planerade rutten.</string>
     <string name="recalculate_route">Beräkna om</string>

@@ -938,7 +938,6 @@
     <string name="downloader_check_updates_button">Se etter oppdateringer</string>
     <string name="tts_toggle_enable">Slå på taleveiledning</string>
     <string name="tts_toggle_disable">Slå av taleveiledning</string>
-    <string name="pref_aa_support_summary_no">Appen er ikke installert fra Google Play så du kan ikke bruke den i bilen. Trykk på innstillingen for å få mer informasjon i vår FAQ (Ofte stilte spørsmål).</string>
     <string name="pref_aa_support_summary_yes">Appen er installert fra Google Play, og du kan bruke den i bilen din.</string>
     <string name="pref_aa_support_title">Android Auto</string>
     <string name="oh_unknown">Åpningstider ukjent</string>

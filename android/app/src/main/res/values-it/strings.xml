@@ -963,7 +963,6 @@
     <string name="pref_openexternallinks_summary">Apri i link di terze parti in Private Maps per impostazione predefinita</string>
     <string name="pref_aa_support_title">Android Auto</string>
     <string name="pref_aa_support_summary_yes">L\'app è stata installata da Google Play, puoi usarla nella tua auto.</string>
-    <string name="pref_aa_support_summary_no">L\'app non è stata installata da Google Play, non puoi usarla nella tua auto. Apri le impostazioni per ulteriori dettagli nelle nostre FAQ.</string>
     <string name="pref_enable_auto_reroute_title">Ricalcolo automatico del percorso</string>
     <string name="pref_enable_auto_reroute_description">Se attivato, ricalcola un nuovo percorso ogni volta che ti allontani da quello pianificato.</string>
     <string name="recalculate_route">Ricalcola</string>

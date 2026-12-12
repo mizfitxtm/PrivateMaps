@@ -926,7 +926,6 @@
     <string name="tts_toggle_disable">Desativar orientação por voz</string>
     <string name="pref_aa_support_title">Android Auto</string>
     <string name="pref_aa_support_summary_yes">O aplicativo foi instalado a partir do Google Play e você pode usá-lo no seu carro.</string>
-    <string name="pref_aa_support_summary_no">O aplicativo não foi instalado a partir do Google Play, portanto, você não pode usá-lo no seu carro. Vá para as configurações para obter mais detalhes em nossas perguntas frequentes.</string>
     <string name="editor_add_select_category_all_subtitle">Todas as categorias</string>
     <string name="editor_add_select_category_recent_subtitle">Recentemente usadas</string>
     <string name="long_tap_disabled_toast">Para ocultar a interface, ative o toque longo nas configurações</string>

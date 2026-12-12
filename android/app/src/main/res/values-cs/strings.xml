@@ -944,7 +944,6 @@
     <string name="downloader_check_updates_error">Chyba při kontrole aktualizací</string>
     <string name="pref_aa_support_title">Android Auto</string>
     <string name="pref_aa_support_summary_yes">Aplikace byla nainstalována z Obchodu Google Play, můžete ji použít ve svém autě.</string>
-    <string name="pref_aa_support_summary_no">Aplikace nebyla nainstalována z Obchodu Google Play, nemůžete ji použít ve svém autě. Pro více informací otevřete nastavení a navštivte naše často kladené dotazy.</string>
     <string name="tts_toggle_enable">Povolit hlasové instrukce</string>
     <string name="tts_toggle_disable">Zakázat hlasové instrukce</string>
     <string name="editor_add_select_category_all_subtitle">Všechny kategorie</string>

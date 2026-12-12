@@ -958,7 +958,6 @@
     <string name="tts_toggle_disable">عطِّل التعليمات الصوتية</string>
     <string name="pref_aa_support_title">Android Auto</string>
     <string name="pref_aa_support_summary_yes">ثُبّت التطبيق من متجر جوجل Play، ويمكنك استخدامه في سيارتك.</string>
-    <string name="pref_aa_support_summary_no">لم يُثبّت التطبيق من متجر جوجل Play، لذا لا يمكنك استخدامه في سيارتك. اضغط على الإعدادات للحصول على مزيد من التفاصيل من خلال الأسئلة الشائعة.</string>
     <string name="oh_unknown">ساعات العمل غير معروفة</string>
     <string name="editor_add_select_category_all_subtitle">كل الفئات</string>
     <string name="editor_add_select_category_recent_subtitle">مستخدمة حديثًا</string>

@@ -966,7 +966,6 @@
     <string name="pref_openexternallinks_summary">Ireki hirugarrenen estekak Private Maps-en lehenespenez</string>
     <string name="pref_aa_support_title">Android Auto</string>
     <string name="pref_aa_support_summary_yes">Aplikazioa Google Play-tik instalatu da, zure autoan erabil dezakezu.</string>
-    <string name="pref_aa_support_summary_no">Aplikazioa ez da Google Play-tik instalatu, ezin duzu autoan erabili. Sakatu ezarpenak gure ohiko galderetan xehetasun gehiago lortzeko.</string>
     <string name="pref_enable_auto_reroute_title">Birbideratze automatikoa</string>
     <string name="pref_enable_auto_reroute_description">Gaituta dagoenean, ibilbide berri bat sortuko da automatikoki aurreikusitako ibilbidetik irteten zarenean.</string>
     <string name="recalculate_route">Birkalkulatu</string>

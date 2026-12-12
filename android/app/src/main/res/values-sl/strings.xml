@@ -702,7 +702,6 @@
     <string name="editor_add_select_category_all_subtitle">Vse kategorije</string>
     <string name="pref_aa_support_title">Android Auto</string>
     <string name="pref_aa_support_summary_yes">Aplikacija je bila nameščena iz trgovine Play. Zato jo lahko uporabljate v avtomobilu.</string>
-    <string name="pref_aa_support_summary_no">Aplikacija ni bila nameščena iz trgovine Play zato je ne morete uporabljati v avtomobilu. Odprite nastavitve za več podrobnosti v Pogostih vprašanjih.</string>
     <string name="editor_add_select_category_recent_subtitle">Nedavno uporabljeno</string>
     <string name="capacity_disabled">Parkirna mesta za invalide: %s</string>
     <string name="capacity_disabled_yes">Ima prostor za invalide</string>

@@ -651,7 +651,6 @@
     <string name="mb_downloaded">%1$d MB / %2$d MB</string>
     <string name="pref_aa_support_title">Android Auto</string>
     <string name="pref_aa_support_summary_yes">A app instalouse desde Google Play, podes usala no teu automóbil.</string>
-    <string name="pref_aa_support_summary_no">A app non se instalou desde Google Play, non podes usala no teu automóbil. Preme no axuste para ter máis información nas PMF.</string>
     <string name="downloader_check_updates_button">Buscar actualizacións</string>
     <string name="downloader_check_updates_checking">Buscando actualizacións…</string>
     <string name="downloader_check_updates_updated">Hai actualizacións para os mapas!</string>

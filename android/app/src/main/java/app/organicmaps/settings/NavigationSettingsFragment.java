@@ -57,11 +57,6 @@ public class NavigationSettingsFragment extends BaseXmlSettingsFragment
       getSettingsActivity().stackFragment(VoiceInstructionsSettingsFragment.class,
                                           getString(R.string.pref_tts_enable_title), null);
     }
-    else if (key.equals(getString(R.string.pref_android_auto_support)))
-    {
-      if (!Utils.isAndroidAutoSupported(requireContext()))
-        Utils.openUrl(requireContext(), "https://www.comaps.app/support/how-to-use-android-auto/");
-    }
     return super.onPreferenceTreeClick(preference);
   }
 
@@ -132,7 +127,7 @@ public class NavigationSettingsFragment extends BaseXmlSettingsFragment
     {
       boolean androidAutoState = Utils.isAndroidAutoSupported(requireContext());
       aASupportPref.setSummary(androidAutoState ? R.string.pref_aa_support_summary_yes : R.string.pref_aa_support_summary_no);
-      aASupportPref.setIcon(androidAutoState ? R.drawable.ic_car_enabled : R.drawable.ic_car_disabled);
+      aASupportPref.setIcon(R.drawable.ic_car_enabled);  // works outside Google Play too (tested on OpenHeadUnit)
     }
     else
     {

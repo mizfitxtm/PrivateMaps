@@ -947,7 +947,6 @@
     <string name="downloader_check_updates_error">检查更新时出错</string>
     <string name="pref_aa_support_title">Android Auto</string>
     <string name="pref_aa_support_summary_yes">该应用已从 Google Play 安装，您可以在车内使用它。</string>
-    <string name="pref_aa_support_summary_no">该应用未从 Google Play 安装，您无法在车内使用它。点击设置查看常见问题中的更多详情。</string>
     <string name="tts_toggle_enable">启用语音提示</string>
     <string name="tts_toggle_disable">禁用语音提示</string>
     <string name="oh_unknown">营业时间未知</string>

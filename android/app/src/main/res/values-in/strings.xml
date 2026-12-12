@@ -957,7 +957,6 @@
     <string name="editor_add_select_category_all_subtitle">Semua Kategori</string>
     <string name="search_in_all_lists">Cari di semua daftar</string>
     <string name="pref_aa_support_summary_yes">Aplikasi telah terpasang dari Google Play, Anda dapat menggunakannya di mobil Anda.</string>
-    <string name="pref_aa_support_summary_no">Aplikasi tidak terpasang dari Google Play, Anda tidak dapat menggunakannya di mobil Anda. Ketuk pengaturan untuk mendapatkan detail lebih banyak di Pertanyaan Umum kami.</string>
     <string name="pref_enable_auto_reroute_title">Penghitungan ulang rute otomatis</string>
     <string name="pref_enable_auto_reroute_description">Jika diaktifkan, rute baru akan dibuat jika Anda keluar dari rute yang direncanakan.</string>
     <string name="recalculate_route">Hitung ulang</string>

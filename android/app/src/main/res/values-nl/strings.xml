@@ -945,7 +945,6 @@
     <string name="downloader_check_updates_error">Fout bij het controleren op updates</string>
     <string name="pref_aa_support_title">Android Auto</string>
     <string name="pref_aa_support_summary_yes">De app is geïnstalleerd vanuit Google Play. Je kunt hem gebruiken in je auto.</string>
-    <string name="pref_aa_support_summary_no">De app is niet geïnstalleerd vanuit Google Play en kan daarom niet in je auto worden gebruikt. Tik op deze instelling voor meer informatie in onze FAQ.</string>
     <string name="tts_toggle_enable">Gesproken aanwijzingen inschakelen</string>
     <string name="tts_toggle_disable">Gesproken aanwijzingen uitschakelen</string>
     <string name="oh_unknown">Openingstijden onbekend</string>

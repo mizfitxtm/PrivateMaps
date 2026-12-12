@@ -717,7 +717,6 @@
     <string name="pref_openexternallinks_summary">Otvori veze trećih strana u Private Maps prema zadanim postavkama</string>
     <string name="pref_aa_support_title">Android Auto</string>
     <string name="pref_aa_support_summary_yes">Aplikacija je instalirana s Google Playa, možeš je koristiti u svom automobilu.</string>
-    <string name="pref_aa_support_summary_no">Aplikacija nije instalirana s Google Playa, ne možeš je koristiti u svom automobilu. Pritisni postavku kako bi dobio više pojedinosti o našim često postavljanim pitanjima.</string>
     <string name="pref_enable_auto_reroute_title">Automatsko preusmjeravanje</string>
     <string name="pref_enable_auto_reroute_description">Kada je omogućeno, nova ruta automatski će se stvoriti kada napustiš planiranu rutu.</string>
     <string name="recalculate_route">Izračunaj ponovo</string>

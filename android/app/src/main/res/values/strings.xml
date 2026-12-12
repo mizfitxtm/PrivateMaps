@@ -1046,7 +1046,7 @@
     <string name="pref_openexternallinks_summary">Open third-party links in Private Maps by default</string>
     <string name="pref_aa_support_title">Android Auto</string>
     <string name="pref_aa_support_summary_yes">The app has been installed from Google Play, you can use it in your car.</string>
-    <string name="pref_aa_support_summary_no">The app has not been installed from Google Play, you can\'t use it in your car. Press the setting to get more details on our FAQ.</string>
+    <string name="pref_aa_support_summary_no">Should work with Android Auto and head units such as OpenHeadUnit, but your mileage may vary.</string>
     <string name="pref_enable_auto_reroute_title">Automatic rerouting</string>
     <string name="pref_enable_auto_reroute_description">When enabled, a new route will automatically be created when you leave the planned route.</string>
     <string name="recalculate_route">Recalculate</string>

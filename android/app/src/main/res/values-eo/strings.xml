@@ -714,7 +714,6 @@
     <string name="pref_openexternallinks_summary">Malfermi ligilojn de triaj en Private Maps defaŭlte</string>
     <string name="pref_aa_support_title">Android Auto</string>
     <string name="pref_aa_support_summary_yes">La apo estas instalita el Google Play. Vi povas uzi ĝin en via aŭto.</string>
-    <string name="pref_aa_support_summary_no">La apo ne estas instalita el Google Play. Vi ne povas uzi ĝin en via aŭto. Frapu la agordon por trovi pliajn informojn en nia FAQ.</string>
     <string name="pref_enable_auto_reroute_title">Aŭtomata rekalkulado de itinero</string>
     <string name="pref_enable_auto_reroute_description">Se ŝaltita, nova itinero estos aŭtomate kalkulita kiam vi forlasos la planitan itineron.</string>
     <string name="off_route">Vi devojiĝis de la itinero</string>

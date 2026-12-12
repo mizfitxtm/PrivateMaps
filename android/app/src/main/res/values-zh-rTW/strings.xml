@@ -970,7 +970,6 @@
     <string name="pref_openexternallinks_summary">預設在 Private Maps 當中開啟第三方應用連結</string>
     <string name="pref_aa_support_title">Android Auto</string>
     <string name="pref_aa_support_summary_yes">已經從 Google Play 當中安裝 app，你可以在你的汽車中使用。</string>
-    <string name="pref_aa_support_summary_no">app 並未從 Google Play 安裝，你無法在汽車中使用。請在設定當中閱讀常見問題瞭解更多細節。</string>
     <string name="pref_enable_auto_reroute_title">自動重新導航</string>
     <string name="pref_enable_auto_reroute_description">當啟用時，當你偏離規劃好的路徑時，會自動計算新的路徑。</string>
     <string name="recalculate_route">重新計算</string>

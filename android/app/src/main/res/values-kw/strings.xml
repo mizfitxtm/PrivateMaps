@@ -701,6 +701,5 @@
     <string name="change_app_locale">Yeth an app</string>
     <string name="pref_aa_support_title">Android Auto</string>
     <string name="pref_aa_support_summary_yes">An app re beu leys dhyworth Google Play, hwi a yll devnydhya y\'gas karr.</string>
-    <string name="pref_aa_support_summary_no">An app nag o leys dhyworth Google Play, ny yllowgh hwi devnydhya y\'gas karr. Tevewgh an settyans rag kavos moy manylyon war agas FAQ.</string>
     <string name="editor_add_select_category_recent_subtitle">Devnydhys A-dhiwedhes</string>
 </resources>

@@ -927,7 +927,6 @@
     <string name="change_app_locale">Ngôn ngữ ứng dụng</string>
     <string name="pref_aa_support_title">Android Auto</string>
     <string name="pref_aa_support_summary_yes">Ứng dụng đã được cài đặt từ Google Play, bạn có thể dùng nó trong ô tô của mình.</string>
-    <string name="pref_aa_support_summary_no">Ứng dụng chưa được cài đặt từ Google Play, bạn không thể dùng nó trong ô tô của mình. Nhấn vào phần cài đặt để tìm hiểu thêm trên trang FAQ của chúng tôi.</string>
     <string name="enable_long_tap_fullscreen">Nhấn giữ để ẩn giao diện người dùng</string>
     <string name="long_tap_disabled_toast">Để ẩn giao diện, bật tùy chọn nhấn giữ trong phần cài đặt</string>
     <string name="oh_unknown">Giờ mở cửa không được biết</string>

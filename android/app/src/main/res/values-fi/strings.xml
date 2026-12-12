@@ -955,7 +955,6 @@
     <string name="planning_route_preview">Esikatselu</string>
     <string name="pref_aa_support_title">Android Auto</string>
     <string name="pref_aa_support_summary_yes">Sovellus on asennettu Google Playn kautta, voit käyttää sovellusta autossa.</string>
-    <string name="pref_aa_support_summary_no">Sovellusta ei ole asennettu Google Playn kautta, et voi käyttää sovellusta autossa. Napauta asetusta saadaksesi lisätietoja usein kysytyistä kysymyksistä.</string>
     <string name="pref_enable_auto_reroute_title">Automaattinen uudelleenreititys</string>
     <string name="pref_enable_auto_reroute_description">Kun käytössä, uusi reitti luodaan automaattisesti, kun poistut suunnitellulta reitiltä.</string>
     <string name="recalculate_route">Laske uudelleen</string>

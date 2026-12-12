@@ -703,7 +703,6 @@
     <string name="pref_openexternallinks_summary">ເປີດລິ້ງພາຍນອກໃນ Private Maps ເປັນຄ່າເລີ່ມຕົ້ນ</string>
     <string name="pref_aa_support_title">Android Auto</string>
     <string name="pref_aa_support_summary_yes">ແອັບໄດ້ຖືກຕິດຕັ້ງຈາກ Google Play, ທ່ານສາມາດໃຊ້ມັນໃນລົດຂອງທ່ານໄດ້.</string>
-    <string name="pref_aa_support_summary_no">ແອັບບໍ່ໄດ້ຖືກຕິດຕັ້ງຈາກ Google Play, ທ່ານບໍ່ສາມາດໃຊ້ມັນໃນລົດຂອງທ່ານໄດ້. ກະລຸນາກວດເບິ່ງ FAQ ເພື່ອເບິ່ງລາຍລະອຽດເພີ່ມເຕີມ.</string>
     <string name="pref_enable_auto_reroute_title">ການຄຳນວນເສັ້ນທາງໃໝ່ອັດຕະໂນມັດ</string>
     <string name="pref_enable_auto_reroute_description">ເມື່ອເປີດໃຊ້, ເສັ້ນທາງໃໝ່ຈະຖືກສ້າງຂຶ້ນໂດຍອັດຕະໂນມັດເມື່ອທ່ານອອກນອກເສັ້ນທາງທີ່ວາງແຜນໄວ້.</string>
     <string name="recalculate_route">ຄຳນວນໃໝ່</string>
