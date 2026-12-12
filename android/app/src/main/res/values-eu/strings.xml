@@ -903,7 +903,6 @@
     <string name="editor_submit">Bidali</string>
     <string name="avoid_steps">Saihestu eskailerak</string>
     <string name="avoid_paved">Saihestu asfaltatutako errepideak</string>
-    <string name="pref_about_summary">Eman arazoen berri, lortu laguntza, eman dohaintzak\nBertsioa: v%1$s</string>
     <string name="prefs_group_map_appearance">Maparen itxura</string>
     <string name="prefs_group_map_appearance_summary">Maparen hizkuntza, etiketen tamaina, 2D/3D eraikinak</string>
     <string name="prefs_group_interface">Interfazea</string>

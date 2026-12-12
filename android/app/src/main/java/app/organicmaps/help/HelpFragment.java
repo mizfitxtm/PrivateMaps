@@ -60,25 +60,14 @@ public class HelpFragment extends BaseMwmFragment implements View.OnClickListene
       Linkify.addLinks(osmPresentationView, Linkify.WEB_URLS);
     }
 
-    setupItem(R.id.faq, true, root);
-    setupItem(R.id.news, true, root);
-    setupItem(R.id.web, true, root);
-    setupItem(R.id.code_repo, true, root);
-    setupItem(R.id.mastodon, true, root);
-    setupItem(R.id.matrix, true, root);
-    setupItem(R.id.lemmy, true, root);
-    setupItem(R.id.bluesky, true, root);
-    setupItem(R.id.pixelfed, true, root);
     setupItem(R.id.openstreetmap, true, root);
-    setupItem(R.id.email, true, root);
-    setupItem(R.id.report, isLandscape, root);
     setupItem(R.id.copyright, false, root);
 
-    final MaterialTextView supportUsView = root.findViewById(R.id.support_us);
-    if (BuildConfig.FLAVOR.equals("google") && !TextUtils.isEmpty(mDonateUrl))
-      supportUsView.setVisibility(View.GONE);
-    else
-      setupItem(R.id.support_us, true, root);
+    // Private Maps: these all lead to CoMaps (site, socials, support mail); hidden until we have our own.
+    for (int id : new int[] {R.id.faq, R.id.news, R.id.web, R.id.code_repo, R.id.mastodon, R.id.matrix, R.id.lemmy,
+                             R.id.bluesky, R.id.pixelfed, R.id.email, R.id.report, R.id.support_us,
+                             R.id.term_of_use_link, R.id.privacy_policy})
+      root.findViewById(id).setVisibility(View.GONE);
 
     final MaterialButton donateView = root.findViewById(R.id.donate);
     if (TextUtils.isEmpty(mDonateUrl))
@@ -94,13 +83,6 @@ public class HelpFragment extends BaseMwmFragment implements View.OnClickListene
       root.findViewById(R.id.rate).setVisibility(View.GONE);
     else
       setupItem(R.id.rate, true, root);
-
-    View termOfUseView = root.findViewById(R.id.term_of_use_link);
-    View privacyPolicyView = root.findViewById(R.id.privacy_policy);
-    termOfUseView.setOnClickListener(
-        v -> Utils.openUrl(requireActivity(), getResources().getString(R.string.app_site_url) + "terms/"));
-    privacyPolicyView.setOnClickListener(
-        v -> Utils.openUrl(requireActivity(), getResources().getString(R.string.app_site_url) + "privacy/"));
 
     shareLauncher = SharingUtils.RegisterLauncher(this);
 

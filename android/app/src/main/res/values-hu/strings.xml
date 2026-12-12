@@ -959,7 +959,6 @@
     <string name="capacity_charging_no">Nincs hely töltővel</string>
     <string name="permission_read_navigation_label">Private Maps navigáció adatok olvasása</string>
     <string name="permission_read_navigation_description">élő navigációs információk felolvasása, mint a következő kanyarok, vagy a jelenleg használt út neve</string>
-    <string name="pref_about_summary">Hibák jelentése, segítség kérése, adományozás\nVerzió: v%1$s</string>
     <string name="prefs_group_map_appearance">Térkép megjelenése</string>
     <string name="prefs_group_map_appearance_summary">Térkép nyelve, szöveg mérete, 2D/3D-s épületek</string>
     <string name="prefs_group_interface">Alkalmazás megjelenése</string>

@@ -913,7 +913,6 @@
     <string name="long_tap_disabled_toast">Ca să ascunzi interfața, activează apăsarea lungă în setări</string>
     <string name="downloader_check_updates_updated">Actualizări pentru hărți disponibile!</string>
     <string name="downloader_check_updates_eol">Nu mai există actualizări de hărți pentru această versiune a aplicației. Te rugăm să actualizezi aplicația!</string>
-    <string name="pref_about_summary">Raportează probleme, cere ajutor, donează\nVersiune: v%1$s</string>
     <string name="prefs_group_map_appearance_summary">Limbă hartă, mărime informații, clădiri 2D/3D</string>
     <string name="prefs_group_interface_summary">Mod nocturn, butoane, limbă</string>
     <string name="prefs_group_data_management">Gestionare stocare</string>

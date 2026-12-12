@@ -722,7 +722,6 @@
     <string name="search_in_all_lists">Išči po vseh seznamih</string>
     <string name="pref_enable_auto_reroute_title">Samodejno preusmerjanje</string>
     <string name="pref_enable_auto_reroute_description">Ko je omogočeno bo ob zapustitvi načrtovane potne povezave samodejno izračunana nova.</string>
-    <string name="pref_about_summary">Prijava napak, pomoč, donacije\nVerzija: v%1$s</string>
     <string name="off_route">Zašli ste z načrtovane poti</string>
     <string name="recalculate_route">Ponovno izračunaj</string>
     <string name="pref_font_size">Velikost pisave za napise zemljevida</string>

@@ -654,7 +654,6 @@
     <string name="category_shelter">Sklonište</string>
     <string name="bookmark_share_email_subject">Slijedi ovu poveznicu %1$s ili zalijepi ove koordinate %2$s u svoju aplikaciju za karte kako bi vidio ovu lokaciju.</string>
     <string name="my_position_share_email">Slijedi ovu poveznicu %1$s ili zalijepi ove koordinate %2$s u svoju aplikaciju za karte kako bi vidio moju lokaciju.</string>
-    <string name="pref_about_summary">Prijavi probleme, potraži pomoć, doniraj \nVerzija: v%1$s</string>
     <string name="prefs_group_map_appearance">Izgled karte</string>
     <string name="prefs_group_map_appearance_summary">Jezik karte, veličina oznaka, 2D/3D zgrade</string>
     <string name="prefs_group_interface">Sučelje</string>

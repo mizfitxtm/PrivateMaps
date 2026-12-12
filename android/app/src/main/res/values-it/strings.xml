@@ -905,7 +905,6 @@
     <string name="rooms">%s stanze</string>
     <string name="bookmark_share_email_subject">Segui questo link %1$s o incolla queste coordinate %2$s nella tua app di mappe per vedere questa posizione.</string>
     <string name="my_position_share_email">Segui questo link %1$s o incolla queste coordinate %2$s nella tua app mappe per vedere la mia posizione.</string>
-    <string name="pref_about_summary">Segnala problemi, ottieni aiuto, dona\nVersione: v%1$s</string>
     <string name="prefs_group_map_appearance">Aspetto della mappa</string>
     <string name="prefs_group_map_appearance_summary">Lingua mappa, dimensione etichette, edifici 2D/3D</string>
     <string name="prefs_group_interface">Interfaccia</string>

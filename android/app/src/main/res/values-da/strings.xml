@@ -958,7 +958,6 @@
     <string name="capacity_charging_no">Ingen pladser med ladere</string>
     <string name="permission_read_navigation_label">Læs Private Maps-navigationsdata</string>
     <string name="permission_read_navigation_description">læs live-navigationsoplysninger, såsom kommende sving eller navnet på den vej, du kører på</string>
-    <string name="pref_about_summary">Indberet problemer, få hjælp, donér\nVersion: v%1$s</string>
     <string name="prefs_group_interface">Brugerflade</string>
     <string name="prefs_group_interface_summary">Nattilstand, knapper, sprog</string>
     <string name="prefs_group_data_management">Datahåndtering</string>

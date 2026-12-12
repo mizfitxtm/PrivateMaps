@@ -960,7 +960,6 @@
     <string name="prefs_group_power_summary">Tempo de proteção do ecrã, dados móveis</string>
     <string name="permission_read_navigation_label">Ler dados de navegação do Private Maps</string>
     <string name="permission_read_navigation_description">ler informação de navegação ao vivo tal como saídas iminentes ou o nome da estrada em que se encontra</string>
-    <string name="pref_about_summary">Reporte problemas, obtenha ajuda, faça uma doação\nVersão: v%1$s</string>
     <string name="prefs_group_map_appearance">Aspeto do mapa</string>
     <string name="prefs_group_map_appearance_summary">Idioma do mapa, tamanho das etiquetas, edifícios 2D/3D</string>
     <string name="prefs_group_interface">Interface</string>

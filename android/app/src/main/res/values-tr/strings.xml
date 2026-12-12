@@ -898,7 +898,6 @@
     <string name="pref_alt_map_lang_handling_ignore_alternatives">Alternatif dil kullanma</string>
     <string name="pref_alt_map_lang_handling_system_order">Sistem dili sırasına göre kullan</string>
     <string name="pref_alt_map_lang_handling_local_only">Sadece anadil olduğu yerlerde tercih et</string>
-    <string name="pref_about_summary">Sorun bildirin, yardım alın, bağış yapın\nSürüm: v%1$s</string>
     <string name="prefs_group_interface_summary">Gece modu, butonlar, dil</string>
     <string name="prefs_group_route_summary">Birimler, sesli yönlendirme, rota seçenekleri</string>
     <string name="download_resources_custom_url_error_scheme">Lütfen http:// veya https:// ile başlayan bir URL giriniz</string>

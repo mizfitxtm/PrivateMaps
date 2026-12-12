@@ -694,7 +694,6 @@
     <string name="capacity_charging_no">Non ten prazas con cargadores</string>
     <string name="permission_read_navigation_label">Ler os datos de navegación do Private Maps</string>
     <string name="permission_read_navigation_description">ler información de navegación en directo, como viraxes ou nomes da vía na que se encontre</string>
-    <string name="pref_about_summary">Informe de problemas, consiga axuda, doe\nVersión: v%1$s</string>
     <string name="prefs_group_map_appearance">Aparencia do mapa</string>
     <string name="prefs_group_map_appearance_summary">Idioma do Mapa, tamaño da fonte, edificios en 2D/3D</string>
     <string name="prefs_group_interface_summary">Modo nocturno, botóns, idioma</string>

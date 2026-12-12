@@ -924,7 +924,6 @@
     <string name="pref_speedlimit_title">顯示速限</string>
     <string name="rooms">%s 房間</string>
     <string name="invalid_route">無效的導航</string>
-    <string name="pref_about_summary">回報問題，尋求協助，以及捐助計劃\n版本：v%1$s</string>
     <string name="prefs_group_map_appearance">地圖外觀</string>
     <string name="prefs_group_map_appearance_summary">地圖語言、標示大小，2D/3D建築</string>
     <string name="prefs_group_interface">介面</string>

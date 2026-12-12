@@ -112,7 +112,7 @@ android {
         ndk.debugSymbolLevel = "full"
         resValue("string", "launcher_label", "Maps") // short name under the home-screen icon
         buildConfigField("String", "REVIEW_URL", "\"\"")
-        buildConfigField("String", "SUPPORT_MAIL", "\"android@comaps.app\"") // Customized in flavors.
+        buildConfigField("String", "SUPPORT_MAIL", "\"\"") // Private Maps: no address, so reports open your email app with no recipient
         // Non-release variants append this git identifier to the About page version.
         buildConfigField("String", "GIT_HASH", "\"\"")
         println("Version: ${versionName!!}")
@@ -126,7 +126,7 @@ android {
             dimension = "default"
             applicationIdSuffix = ".google"
             versionName = "${android.defaultConfig.versionName!!}-Google"
-            buildConfigField("String", "SUPPORT_MAIL", "\"gplay@comaps.app\"")
+            buildConfigField("String", "SUPPORT_MAIL", "\"\"")
             buildConfigField("String", "REVIEW_URL", "\"market://details?id=app.comaps.google\"")
         }
 
@@ -134,14 +134,14 @@ android {
         create("web") {
             dimension = "default"
             versionName = android.defaultConfig.versionName!!
-            buildConfigField("String", "SUPPORT_MAIL", "\"apk@comaps.app\"")
+            buildConfigField("String", "SUPPORT_MAIL", "\"\"")
         }
 
         create("fdroid") {
             dimension = "default"
             applicationIdSuffix = ".fdroid"
             versionName = "${android.defaultConfig.versionName!!}-FDroid"
-            buildConfigField("String", "SUPPORT_MAIL", "\"fdroid@comaps.app\"")
+            buildConfigField("String", "SUPPORT_MAIL", "\"\"")
         }
 
         create("huawei") {
@@ -150,7 +150,7 @@ android {
             applicationIdSuffix = ".huawei"
             versionName = "${android.defaultConfig.versionName!!}-Huawei"
             versionCode = huaweiVersionCodeBase + android.defaultConfig.versionCode!!
-            buildConfigField("String", "SUPPORT_MAIL", "\"huawei@comaps.app\"")
+            buildConfigField("String", "SUPPORT_MAIL", "\"\"")
             buildConfigField("String", "REVIEW_URL", "\"appmarket://details?id=app.comaps\"")
         }
     }

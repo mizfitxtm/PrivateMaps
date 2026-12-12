@@ -869,7 +869,6 @@
     <string name="search_in_all_lists">Sök i alla listor</string>
     <string name="bookmark_share_email_subject">Följ länken %1$s eller klistra in koordinaterna %2$s i din kartapp för att se den här platsen.</string>
     <string name="my_position_share_email">Följ länken %1$s eller klistra in koordinaterna %2$s i din kartapp för att se min position.</string>
-    <string name="pref_about_summary">Rapportera problem, få hjälp, donera\nVersion: v%1$s</string>
     <string name="prefs_group_data_management_summary">Kartlagring, säkerhetskopiering av favoriter</string>
     <string name="prefs_group_advanced_summary">Aktivera loggning</string>
     <string name="download_resources_custom_url_summary_none">Inte angivet</string>

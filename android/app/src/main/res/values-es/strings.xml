@@ -977,7 +977,6 @@
     <string name="search_in_all_lists">Buscar en todas las listas</string>
     <string name="permission_read_navigation_label">Leer los datos de navegación de Private Maps</string>
     <string name="permission_read_navigation_description">leer información de navegación en tiempo real, como los próximos giros o el nombre de la calle por la que circulas</string>
-    <string name="pref_about_summary">Informar de problemas, solicitar ayuda, hacer una donación\nVersión: v%1$s</string>
     <string name="prefs_group_interface">Interfaz</string>
     <string name="prefs_group_interface_summary">Modo nocturno, botones, idioma</string>
     <string name="prefs_group_data_management">Gestión de datos</string>

@@ -961,7 +961,6 @@
     <string name="capacity_disabled_no">无专用无障碍停车位</string>
     <string name="capacity_charging_yes">有带充电桩的停车位</string>
     <string name="capacity_charging_no">无带充电桩的停车位</string>
-    <string name="pref_about_summary">报告问题、获取帮助、捐赠\n版本：v%1$s</string>
     <string name="prefs_group_map_appearance">地图外观</string>
     <string name="prefs_group_map_appearance_summary">地图语言、标签大小、2D/3D 建筑</string>
     <string name="prefs_group_interface">界面</string>

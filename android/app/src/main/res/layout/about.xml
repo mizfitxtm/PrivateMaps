@@ -46,7 +46,7 @@
 
     <com.google.android.material.textview.MaterialTextView
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="wrap_content"
         android:layout_marginBottom="@dimen/margin_half"
         android:text="@string/about_proposition_1"
         android:textAppearance="@style/MwmTextAppearance.Body1"

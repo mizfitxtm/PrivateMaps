@@ -975,7 +975,6 @@
     <string name="prefs_group_map_appearance">Apparence de la carte</string>
     <string name="search_in_all_lists">Rechercher dans toutes les listes</string>
     <string name="recalculate_route">Recalculer</string>
-    <string name="pref_about_summary">Signaler une anomalie, obtenir de l\'aide, faire un don\nVersion : v%1$s</string>
     <string name="prefs_group_map_appearance_summary">Langue de la carte, taille des libellés, bâtiments en 2D / 3D</string>
     <string name="prefs_group_interface_summary">Mode nuit, boutons, langue</string>
     <string name="prefs_group_data_management">Gestion des données</string>

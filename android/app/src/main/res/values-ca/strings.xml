@@ -984,7 +984,6 @@
     <string name="capacity_charging_no">No hi ha places amb carregadors</string>
     <string name="permission_read_navigation_label">Llegir les dades de navegació de Private Maps</string>
     <string name="permission_read_navigation_description">llegir informació de navegació en temps real, com els pròxims girs o el nom del carrer per on circules</string>
-    <string name="pref_about_summary">Informar de problemes, obtindre ajuda, fer una donació\nVersió: v%1$s</string>
     <string name="pref_font_size">Mida del text del mapa</string>
     <string name="decrease_font_size">Redueix la mida de lletra d\'etiquetes al mapa</string>
     <string name="bookmarks_text_placement_title">Mostra els noms dels preferits al mapa</string>

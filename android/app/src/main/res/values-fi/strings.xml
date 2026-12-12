@@ -929,7 +929,6 @@
     <string name="pref_alt_map_lang_handling">Vaihtoehtoiset kartan kielet</string>
     <string name="invalid_route">Virheellinen reitti</string>
     <string name="route_recalculating">Lasketaan reittiä uudelleen…</string>
-    <string name="pref_about_summary">Ilmoita ongelmista, tuki, lahjoita\nVersio: v%1$s</string>
     <string name="prefs_group_map_appearance">Kartan ulkoasu</string>
     <string name="prefs_group_map_appearance_summary">Kartan kieli, nimikkeiden koko, 2D-/3D-rakennukset</string>
     <string name="prefs_group_interface">Käyttöliittymä</string>

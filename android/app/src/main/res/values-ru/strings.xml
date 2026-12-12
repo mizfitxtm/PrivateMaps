@@ -958,7 +958,6 @@
     <string name="prefs_group_route_summary">Единицы измерения, голосовые инструкции, настройки маршрутов</string>
     <string name="prefs_group_advanced_summary">Включить запись логов</string>
     <string name="prefs_group_privacy_summary">История поиска</string>
-    <string name="pref_about_summary">Сообщить о проблеме, получить помощь, помочь проекту\nВерсия: v%1$s</string>
     <string name="tts_toggle_enable">Включить голосовые подсказки</string>
     <string name="tts_toggle_disable">Выключить голосовые подсказки</string>
     <string name="enable_long_tap_fullscreen">Скрыть интерфейс долгим нажатием на карту</string>

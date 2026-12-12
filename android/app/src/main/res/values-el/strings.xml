@@ -967,7 +967,6 @@
     <string name="prefs_group_privacy_summary">Ιστορικό αναζητήσεων</string>
     <string name="prefs_group_power_summary">Σβήσιμο οθόνης, δεδομένα κινητής τηλεφωνίας</string>
     <string name="planning_route_preview">Προεπισκόπηση</string>
-    <string name="pref_about_summary">Αναφέρετε ζητήματα, λάβετε βοήθεια, κάντε δωρεά\nΈκδοση: v%1$s</string>
     <string name="prefs_group_map_appearance">Εμφάνιση χάρτη</string>
     <string name="prefs_group_map_appearance_summary">Γλώσσα χάρτη, μέγεθος ετικετών, 2D/3D κτίρια</string>
     <string name="prefs_group_interface">Διεπαφή</string>

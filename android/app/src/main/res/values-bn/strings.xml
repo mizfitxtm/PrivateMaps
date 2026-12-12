@@ -427,7 +427,6 @@
     <string name="connection_failure">সংযোগ ব্যার্থ হয়েছে</string>
     <string name="continue_recording">রেকর্ড করে যান</string>
     <string name="bookmarks_create_new_group">একটি নতুন তালিকা তৈরি করুন</string>
-    <string name="pref_about_summary">সমস্যা রিপোর্ট করুন, সাহায্য পান, দান করুন\nসংস্করণ: v%1$s</string>
     <string name="prefs_group_map_appearance_summary">মানচিত্রের ভাষা, লেবেলের আকার, 2D/3D স্থাপনা</string>
     <string name="prefs_group_interface">ইন্টারফেস</string>
     <string name="prefs_group_interface_summary">রাতের মোড, বোতামগুলো, ভাষা</string>

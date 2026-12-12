@@ -98,7 +98,6 @@
     <string name="copied_to_clipboard">ຄັດລອກໄປທີ່ຄລິບບອດແລ້ວ: %s</string>
     <string name="done">ສຳເລັດ</string>
     <string name="data_version">ຂໍ້ມູນ OpenStreetMap: %s</string>
-    <string name="pref_about_summary">ລາຍງານບັນຫາ, ຂໍຄວາມຊ່ວຍເຫຼືອ, ບໍລິຈາກ\nເວີຊັນ: v%1$s</string>
     <string name="tracks_title">ເສັ້ນທາງທີ່ບັນທຶກ</string>
     <string name="length">ຄວາມຍາວ</string>
     <string name="share_my_location">ແບ່ງປັນຕຳແໜ່ງຂອງຂ້ອຍ</string>

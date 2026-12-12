@@ -834,7 +834,6 @@
     <string name="downloader_check_updates_error">アップデート確認中のエラー</string>
     <string name="downloader_check_updates_checking">アップデートを確認中…</string>
     <string name="oh_unknown">営業時間不明</string>
-    <string name="pref_about_summary">問題を報告、助けを得る、寄付をお願いします\nVersion: v%1$s</string>
     <string name="prefs_group_advanced">高度な設定</string>
     <string name="download_resources_custom_url_title">カスタム地図サーバー</string>
     <string name="download_resources_custom_url_message">デフォルトの地図ダウンロードサーバーをオーバーライドします。Private Mapsのデフォルトサーバーを使用する場合は、空のままにしてください。</string>

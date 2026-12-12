@@ -956,7 +956,6 @@
     <string name="by_recently_used">Zuletzt verwendet</string>
     <string name="by_custom">Benutzerdefiniert</string>
     <string name="capacity_disabled">Behindertenparkplätze: %s</string>
-    <string name="pref_about_summary">Melde Probleme, bekomme Hilfe, spende\nVersion: v%1$s</string>
     <string name="prefs_group_map_appearance">Kartendarstellung</string>
     <string name="prefs_group_map_appearance_summary">Kartensprache, Schriftgröße, 2D/3D-Gebäude</string>
     <string name="prefs_group_interface_summary">Nachtmodus, Menüfelder, Sprache</string>

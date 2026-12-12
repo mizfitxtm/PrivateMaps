@@ -921,7 +921,6 @@
     <string name="category_picnic">Meja Piknik</string>
     <string name="category_shelter">Tempat Berlindung</string>
     <string name="prefs_group_map_appearance">Tampilan peta</string>
-    <string name="pref_about_summary">Laporkan masalah, dapatkan bantuan, donasi\nVersi: v%1$s</string>
     <string name="prefs_group_map_appearance_summary">Bahasa peta, ukuran label, bangunan 2D/3D</string>
     <string name="prefs_group_interface_summary">Mode malam, tombol-tombol, bahasa</string>
     <string name="prefs_group_data_management_summary">Penyimpanan peta, cadangan favorit</string>

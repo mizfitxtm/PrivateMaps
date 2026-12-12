@@ -929,7 +929,6 @@
     <string name="population">Iedzīvotāju skaits: %s</string>
     <string name="by_recently_used">Pēc nesen izmantotā</string>
     <string name="planning_route_preview">Priekšskatījums</string>
-    <string name="pref_about_summary">Ziņot par nepilnībām, iegūt palīdzību, ziedot\nVersija: v%1$s</string>
     <string name="prefs_group_map_appearance_summary">Kartes valoda, iezīmju lielums, 2D/3D ēkas</string>
     <string name="change_app_locale">Lietotnes valoda</string>
     <string name="pref_left_button_title">Kreisās pogas iestatījums</string>

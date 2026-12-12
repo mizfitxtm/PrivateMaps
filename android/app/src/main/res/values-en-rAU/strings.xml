@@ -142,7 +142,6 @@
     <string name="copied_to_clipboard">Copied to clipboard: %s</string>
     <string name="done">Done</string>
     <string name="data_version">OpenStreetMap data: %s</string>
-    <string name="pref_about_summary">Report issues, get help, donate\nVersion: v%1$s</string>
     <string name="tracks_title">Tracks</string>
     <string name="length">Length</string>
     <string name="share_my_location">Share My Location</string>

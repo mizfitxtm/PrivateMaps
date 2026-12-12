@@ -981,7 +981,6 @@
     <string name="prefs_group_map_appearance_summary">لغة الخريطة وحجم التسميات و مباني 2D/3D</string>
     <string name="planning_route_preview">معاينة</string>
     <string name="search_in_all_lists">ابحث في كل القوائم</string>
-    <string name="pref_about_summary">بلِغ عن علل واحصل على مساعدة وتبرَّع\nإصدار: v%1$s</string>
     <string name="prefs_group_interface_summary">الوضع الليلي والأزرار واللغة</string>
     <string name="prefs_group_data_management">إدارة البيانات</string>
     <string name="prefs_group_data_management_summary">مساحة الخريطة ونسخ احتياطي المفضلات</string>

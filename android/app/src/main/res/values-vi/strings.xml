@@ -935,7 +935,6 @@
     <string name="by_custom">Bởi thứ tự tùy chỉnh</string>
     <string name="editor_add_select_category_all_subtitle">Tất cả danh mục</string>
     <string name="editor_add_select_category_recent_subtitle">Đã dùng gần đây</string>
-    <string name="pref_about_summary">Báo cáo lỗi, tìm trợ giúp, ủng hộ\nPhiên bản: v%1$s</string>
     <string name="prefs_group_map_appearance">Giao diện bản đồ</string>
     <string name="prefs_group_map_appearance_summary">Ngôn ngữ bản đồ, kích thước nhãn, tòa nhà 2D/3D</string>
     <string name="prefs_group_interface">Giao diện</string>
