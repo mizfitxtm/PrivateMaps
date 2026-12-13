@@ -494,6 +494,7 @@
 
     <service
         android:name="app.organicmaps.car.CarAppService"
+        android:label="@string/launcher_label"
         android:exported="true"
         tools:ignore="ExportedService">
       <intent-filter>
@@ -576,5 +577,6 @@
         android:name="androidx.car.app.minCarApiLevel"
         android:value="5"/>
 
+    <meta-data android:name="androidx.car.app.theme" android:resource="@style/PmCarAppTheme" />
   </application>
 </manifest>

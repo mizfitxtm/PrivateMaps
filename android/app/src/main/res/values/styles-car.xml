@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- Android Auto resolves CarColor.PRIMARY/SECONDARY from this theme. -->
+  <style name="PmCarAppTheme">
+    <item name="carColorPrimary">#FF2E88</item>
+    <item name="carColorPrimaryDark">#FF2E88</item>
+    <item name="carColorSecondary">#FF2E88</item>
+    <item name="carColorSecondaryDark">#FF2E88</item>
+  </style>
+</resources>

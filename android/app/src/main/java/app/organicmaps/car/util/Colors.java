@@ -7,7 +7,8 @@ public final class Colors
   public static final CarColor DEFAULT = CarColor.DEFAULT;
   // Private Maps palette: pink accents, navy instruction card.
   private static final CarColor PINK = CarColor.createCustom(0xFFFF2E88, 0xFFFF2E88);
-  public static final CarColor DISTANCE = PINK;
+  // Trip estimates only accept standard colours; PRIMARY is pink via the car theme (styles-car.xml).
+  public static final CarColor DISTANCE = CarColor.PRIMARY;
   public static final CarColor LOCATION_TINT = PINK;
   public static final CarColor OPENING_HOURS_OPEN = CarColor.GREEN;
   public static final CarColor OPENING_HOURS_CLOSES_SOON = CarColor.YELLOW;
