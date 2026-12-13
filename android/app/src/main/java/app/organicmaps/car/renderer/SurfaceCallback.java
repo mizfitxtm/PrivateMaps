@@ -88,12 +88,12 @@ class SurfaceCallback extends SurfaceCallbackBase
       @Override
       public void surfaceChanged(@NonNull SurfaceHolder holder, int format, int width, int height)
       {
-        mMapController.updateMyPositionRoutingOffset(0);
+        mMapController.updateMyPositionRoutingOffset(routingOffset());
       }
       @Override
       public void surfaceCreated(@NonNull SurfaceHolder holder)
       {
-        mMapController.updateMyPositionRoutingOffset(0);
+        mMapController.updateMyPositionRoutingOffset(routingOffset());
       }
       @Override
       public void surfaceDestroyed(@NonNull SurfaceHolder holder)
@@ -161,6 +161,13 @@ class SurfaceCallback extends SurfaceCallbackBase
     assert mPillOverlay != null : "mPillOverlay must be initialized";
     mPillOverlay.setLayoutParams(getOverlayLayoutParams());
     updatePillSize();
+    mMapController.updateMyPositionRoutingOffset(routingOffset());
+  }
+
+  // Private Maps: lift the navigation arrow a quarter up the map so the trip card doesn't cover it.
+  int routingOffset()
+  {
+    return mVisibleArea.height() / 4;
   }
 
   @Override

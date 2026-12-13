@@ -44,7 +44,7 @@ class SurfaceRenderer extends Renderer
 
     mMapController.setCarNavigationView(true);
     mMapController.onStart(mLifecycleOwner);
-    mMapController.updateMyPositionRoutingOffset(0);
+    mMapController.updateMyPositionRoutingOffset(mSurfaceCallback.routingOffset());
     mSurfaceCallback.startPresenting();
   }
 

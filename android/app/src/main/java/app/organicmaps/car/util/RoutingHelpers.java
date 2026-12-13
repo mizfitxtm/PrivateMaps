@@ -1,9 +1,7 @@
 package app.organicmaps.car.util;
 
 import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
-import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.Rect;
 import androidx.annotation.NonNull;
@@ -84,29 +82,35 @@ public final class RoutingHelpers
     return builder.build();
   }
 
+  // Private Maps: dark arrow on a tile in the trail colour, like the phone's turn banner.
   @NonNull
   private static IconCompat createManeuverIcon(@NonNull final CarContext context, @NonNull CarDirection carDirection,
                                                int roundaboutExitNum)
   {
-    if (!CarDirection.isRoundAbout(carDirection) || roundaboutExitNum == 0)
+    final int size = 192; // Android Auto scales the bitmap to its slot.
+    final int ink = 0xFF14121F;
+    final Bitmap bitmap = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);
+    final Canvas canvas = new Canvas(bitmap);
+    final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    paint.setColor(app.organicmaps.routing.TrailColor.argb(context));
+    canvas.drawRoundRect(0, 0, size, size, size * 0.22f, size * 0.22f, paint);
+    final android.graphics.drawable.Drawable arrow =
+        androidx.core.content.ContextCompat.getDrawable(context, carDirection.getTurnRes()).mutate();
+    arrow.setTint(ink);
+    final int pad = size * 15 / 100;
+    arrow.setBounds(pad, pad, size - pad, size - pad);
+    arrow.draw(canvas);
+    if (CarDirection.isRoundAbout(carDirection) && roundaboutExitNum > 0)
     {
-      return IconCompat.createWithResource(context, carDirection.getTurnRes());
+      paint.setColor(ink);
+      paint.setTextAlign(Paint.Align.LEFT);
+      paint.setFakeBoldText(true);
+      paint.setTextSize(size * 0.2f);
+      final String digit = String.valueOf(roundaboutExitNum);
+      final Rect bounds = new Rect();
+      paint.getTextBounds(digit, 0, digit.length(), bounds);
+      canvas.drawText(digit, size / 2f - bounds.exactCenterX(), size / 2f - bounds.exactCenterY(), paint);
     }
-    Bitmap bitmapImmutable = BitmapFactory.decodeResource(context.getResources(), carDirection.getTurnRes());
-    Bitmap bitmap = bitmapImmutable.copy(Bitmap.Config.ARGB_8888, true);
-    Canvas canvas = new Canvas(bitmap);
-    Paint paint = new Paint();
-    paint.setColor(Color.WHITE);
-    paint.setTextAlign(Paint.Align.LEFT);
-    paint.setFakeBoldText(true);
-    paint.setTextSize(24);
-    paint.setAntiAlias(true);
-    String digit = String.valueOf(roundaboutExitNum);
-    Rect bounds = new Rect();
-    paint.getTextBounds(digit, 0, 1, bounds);
-    float cx = canvas.getWidth() / 2f - bounds.exactCenterX();
-    float cy = canvas.getHeight() / 2f - bounds.exactCenterY();
-    canvas.drawText(digit, cx, cy, paint);
     return IconCompat.createWithBitmap(bitmap);
   }
 }
