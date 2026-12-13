@@ -114,10 +114,21 @@ public class SpeedLimitView extends BaseSignView
       // draw 5 diagonal stripes
       drawUnlimitedStripes(canvas, cx, cy);
     }
-    else
+    else if (mSpeedLimit > 0)
     {
-      // delegate to BaseSignView’s onDraw
-      super.onDraw(canvas);
+      // Private Maps: US-style plate, same look as the phone's speed card (bg_pm_speed_limit).
+      // shortcut: US plate everywhere; add the round sign back per country if non-US drivers use it.
+      canvas.save();
+      canvas.translate(getPaddingLeft(), getPaddingTop());
+      final float stroke = mWidth * 0.06f, inset = stroke / 2f, corner = mWidth * 0.16f;
+      mBackgroundPaint.setColor(0xFFFFFFFF);
+      canvas.drawRoundRect(inset, inset, mWidth - inset, mHeight - inset, corner, corner, mBackgroundPaint);
+      mBorderPaint.setColor(0xFF111111);
+      mBorderPaint.setStrokeWidth(stroke);
+      canvas.drawRoundRect(inset, inset, mWidth - inset, mHeight - inset, corner, corner, mBorderPaint);
+      mTextPaint.setColor(0xFF111111);
+      drawValueString(canvas, cx, cy, mSpeedStr);
+      canvas.restore();
     }
   }
 

@@ -163,7 +163,7 @@ public abstract class BaseSignView extends View
     return false;
   }
 
-  private void drawValueString(Canvas c, float cx, float cy, String str)
+  protected void drawValueString(Canvas c, float cx, float cy, String str)
   {
     final String ref = sizingReference(str);
     final Rect b = new Rect();

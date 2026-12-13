@@ -10,6 +10,7 @@ import app.organicmaps.sdk.MapView;
 import app.organicmaps.sdk.display.DisplayManager;
 import app.organicmaps.sdk.display.DisplayType;
 import app.organicmaps.sdk.location.LocationHelper;
+import app.organicmaps.sdk.util.StringUtils;
 import app.organicmaps.widget.CurrentSpeedView;
 
 @RequiresApi(23)
@@ -20,6 +21,8 @@ class SurfaceRenderer extends Renderer
 
   @NonNull
   private final SurfaceCallback mSurfaceCallback;
+  private int mSpeedLimit = -1;
+  private double mSpeedMps = -1;
 
   public SurfaceRenderer(@NonNull CarContext carContext, @NonNull DisplayManager displayManager,
                          @NonNull LocationHelper locationHelper, @NonNull LifecycleOwner lifecycleOwner)
@@ -59,18 +62,30 @@ class SurfaceRenderer extends Renderer
   @Override
   public void setSpeedLimit(int speedLimit, boolean speedLimitExceeded)
   {
+    mSpeedLimit = speedLimit;
     mSurfaceCallback.getSpeedLimitView().setSpeedLimit(speedLimit, false);
-    mSurfaceCallback.getCurrentSpeedView().setAlert(speedLimitExceeded);
     mSurfaceCallback.updatePillVisibility();
+    applySpeedColor();
+  }
+
+  // Same colours as the phone's speed card: dark, orange when over, red at 5+ over.
+  private void applySpeedColor()
+  {
+    final CurrentSpeedView view = mSurfaceCallback.getCurrentSpeedView();
+    final int speed = mSpeedMps < 0 ? -1 : StringUtils.nativeFormatSpeed(mSpeedMps);
+    view.setAlert(false);
+    view.setTextColor(app.organicmaps.routing.NavigationController.speedColor(speed, mSpeedLimit));
   }
 
   @Override
   public void setCurrentSpeed(double speedMps)
   {
     final CurrentSpeedView view = mSurfaceCallback.getCurrentSpeedView();
+    mSpeedMps = speedMps;
     view.setCurrentSpeed(speedMps);
     view.setVisibility(View.VISIBLE);
     mSurfaceCallback.updatePillVisibility();
+    applySpeedColor();
   }
 
   @Override

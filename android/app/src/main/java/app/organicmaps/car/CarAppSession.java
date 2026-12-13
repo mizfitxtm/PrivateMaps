@@ -139,6 +139,9 @@ public final class CarAppSession extends Session implements DefaultLifecycleObse
     if (mDisplayManager.isCarDisplayUsed())
     {
       ThemeUtils.update(getCarContext());
+      // The car can start the app without the phone screen, which normally applies these.
+      app.organicmaps.MwmActivity.refreshMapFilters(getCarContext());
+      app.organicmaps.routing.TrailColor.apply(getCarContext());
       restoreRoute();
     }
   }

@@ -168,6 +168,21 @@ drape_ptr<df::UserPointMark::TitlesInfo> RouteMarkPoint::GetTitleDecl() const
 drape_ptr<df::UserPointMark::ColoredSymbolZoomInfo> RouteMarkPoint::GetColoredSymbols() const
 {
   auto coloredSymbol = make_unique_dp<ColoredSymbolZoomInfo>();
+  if (m_markData.m_pointType == RouteMarkType::Finish)
+  {
+    // Destination dot in the trail colour ("Route" carries the Settings override).
+    // shortcut: colour is read when the mark is built, so a trail-colour change shows on the next route.
+    auto const vs = static_cast<float>(df::VisualParams::Instance().GetVisualScale());
+    df::ColoredSymbolViewParams params;
+    params.m_shape = df::ColoredSymbolViewParams::Shape::Circle;
+    params.m_anchor = dp::Center;
+    params.m_color = df::GetColorConstant("Route");
+    params.m_outlineColor = dp::Color::White();
+    params.m_outlineWidth = 2.5f * vs;
+    params.m_radiusInPixels = 9.0f * vs;
+    coloredSymbol->m_zoomInfo.emplace(1 /* zoomLevel */, params);
+    return coloredSymbol;
+  }
   coloredSymbol->m_isSymbolStub = true;
   return coloredSymbol;
 }
@@ -183,11 +198,13 @@ void RouteMarkPoint::SetFollowingMode(bool enabled)
 
 drape_ptr<df::UserPointMark::SymbolNameZoomInfo> RouteMarkPoint::GetSymbolNames() const
 {
+  if (m_markData.m_pointType == RouteMarkType::Finish)
+    return nullptr;  // drawn as a coloured dot, see GetColoredSymbols
   std::string name;
   switch (m_markData.m_pointType)
   {
   case RouteMarkType::Start: name = "route-point-start"; break;
-  case RouteMarkType::Finish: name = "route-point-finish"; break;
+  case RouteMarkType::Finish: break;
   case RouteMarkType::Intermediate:
   {
     /// @todo Draw RouteMarkPoint icons dynamically like SpeedCameraMark.

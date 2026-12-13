@@ -353,7 +353,7 @@ public class NavigationController implements TrafficManager.TrafficCallback, Nav
   }
 
   /// Text colour for the current speed: dark at or under the limit, orange over it, red at 5+ over.
-  static int speedColor(int speed, int limit)
+  public static int speedColor(int speed, int limit)
   {
     if (limit <= 0 || speed <= limit)
       return 0xFF111111;
